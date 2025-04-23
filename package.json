@@ -7,10 +7,16 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix ."
   },
   "dependencies": {
+    "@nuxt/eslint": "^1.3.0",
+    "@nuxtjs/tailwindcss": "^6.13.2",
+    "eslint": "^9.25.1",
     "nuxt": "^3.16.2",
+    "tailwindcss-animate": "^1.0.7",
     "vue": "latest"
   }
 }
