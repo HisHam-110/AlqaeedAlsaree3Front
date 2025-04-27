@@ -60,7 +60,7 @@ export default defineNuxtConfig({
   //     cookieKey: 'i18n_locale',
   //     redirectOn: 'root',
   //   },
-  //   baseUrl: 'https://alqaeed-alsaree-app.com',
+  //   baseUrl: 'https://alqaeed-alsaree.com',
   // },
 
   image: {
