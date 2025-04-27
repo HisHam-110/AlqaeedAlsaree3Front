@@ -1,0 +1,113 @@
+<script setup lang="ts">
+import { useI18n, useSectionVisibility } from '#imports'
+import logo from '@/assets/images/logo.svg'
+import mobileLogo from '@/assets/images/mobile-logo.svg'
+
+const { t, locale } = useI18n()
+const route = useRoute()
+const isRtl = computed(() => locale.value === 'ar')
+
+const sections = computed(() => [
+  { id: 'hero', to: '/#hero', label: t('nav.home') },
+  { id: 'feature', to: '/#feature', label: t('nav.features') },
+  { id: 'about', to: '/#about', label: t('nav.about') },
+  { id: 'contact', to: '/#contact', label: t('nav.contact') },
+])
+
+const isOpen = ref<boolean>(false)
+
+const { isActiveSection, scrollToSection } = useSectionVisibility(sections, {
+  validPaths: ['/', '/ar'],
+  updateHash: true,
+  threshold: 0.3,
+  rootMargin: '-80px 0px -80px 0px',
+})
+// Close mobile menu when route changes
+watch(
+  () => route.fullPath,
+  () => {
+    isOpen.value = false
+  },
+)
+</script>
+
+<template>
+  <header
+    class="sticky top-0 z-50 bg-background/95 backdrop-blur-lg py-4 shadow-sm"
+  >
+    <div class="container">
+      <div class="flex items-center justify-between gap-4 md:gap-6">
+        <NuxtLinkLocale
+          to="/"
+          class="flex items-center focus-visible:outline-none"
+        >
+          <img
+            :src="logo"
+            alt="AlQaeed Logo"
+            width="144"
+            height="44"
+            class="hidden sm:block"
+          >
+          <img
+            :src="mobileLogo"
+            alt="AlQaeed Logo"
+            width="44"
+            height="44"
+            class="sm:hidden"
+          >
+        </NuxtLinkLocale>
+        <!--  Mobile Menu  -->
+        <div
+          class="flex lg:hidden items-center bg-background/95 backdrop-blur-lg order-last"
+        >
+          <Sheet v-model:open="isOpen">
+            <SheetTrigger as-child>
+              <Icon
+                name="heroicons-outline:menu-alt-1"
+                :class="[
+                  'cursor-pointer',
+                  {
+                    'rotate-180': !isRtl,
+                  },
+                ]"
+                size="32"
+                @click="isOpen = true"
+              />
+            </SheetTrigger>
+            <SheetContent
+              :side="isRtl ? 'right' : 'left'"
+              class="flex flex-col justify-between"
+            >
+              <div>
+                <SheetHeader class="mb-8">
+                    <SheetTitle class="flex items-center justify-between">
+                    <NuxtLinkLocale
+                      to="/"
+                      class="flex items-center focus-visible:outline-none"
+                    >
+                      <img
+                        :src="logo"
+                        alt="AlQaeed Logo"
+                        width="140"
+                        height="40"
+                      >
+                    </NuxtLinkLocale>
+                  </SheetTitle>
+                </SheetHeader>
+                <div class="flex flex-col gap-5">
+                  <Button
+                    v-for="{ to, label, id } in sections"
+                    :key="label"
+                    as-child
+                    variant="link"
+                    class="relative justify-start text-2xl hover:no-underline"
+                  />
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </div>
+  </header>
+</template>
