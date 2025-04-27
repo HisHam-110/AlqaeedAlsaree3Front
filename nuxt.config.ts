@@ -35,33 +35,33 @@ export default defineNuxtConfig({
       },
     ],
   },
-  // i18n: {
-  //   strategy: 'prefix_except_default',
-  //   lazy: true,
-  //   locales: [
-  //     {
-  //       code: 'ar',
-  //       name: 'AR',
-  //       file: 'ar.ts',
-  //       dir: 'rtl',
-  //       language: 'ar-SA',
-  //     },
-  //     {
-  //       code: 'en',
-  //       name: 'EN',
-  //       file: 'en.ts',
-  //       dir: 'ltr',
-  //       language: 'en-US',
-  //     },
-  //   ],
-  //   defaultLocale: 'en',
-  //   detectBrowserLanguage: {
-  //     useCookie: true,
-  //     cookieKey: 'i18n_locale',
-  //     redirectOn: 'root',
-  //   },
-  //   baseUrl: 'https://alqaeed-alsaree.com',
-  // },
+  i18n: {
+    strategy: 'prefix_except_default',
+    lazy: true,
+    locales: [
+      {
+        code: 'ar',
+        name: 'AR',
+        file: 'ar.ts',
+        dir: 'rtl',
+        language: 'ar-SA',
+      },
+      {
+        code: 'en',
+        name: 'EN',
+        file: 'en.ts',
+        dir: 'ltr',
+        language: 'en-US',
+      },
+    ],
+    defaultLocale: 'en',
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'i18n_locale',
+      redirectOn: 'root',
+    },
+    baseUrl: 'https://alqaeed-alsaree.com',
+  },
 
   image: {
     quality: 85,
