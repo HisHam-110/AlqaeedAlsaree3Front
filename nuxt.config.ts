@@ -11,5 +11,10 @@ export default defineNuxtConfig({
       stylistic: true,
     },
   },
-  modules: ["@nuxtjs/tailwindcss", "@nuxt/eslint"],
+  modules: [
+    "@nuxtjs/tailwindcss",
+    "@nuxt/eslint",
+    "@nuxt/icon",
+    "@nuxt/fonts",
+  ],
 });
