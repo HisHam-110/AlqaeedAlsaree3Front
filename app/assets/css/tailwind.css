@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --primary: 162 92% 31%; /* rgb(4, 144, 95) */
+    --primary: 159 95% 29%; /* rgb(4, 144, 95) */
     --primary-foreground: 0 0% 100%; /* rgb(255, 255, 255) */
     --secondary: 162 92% 31%; /* rgb(4, 144, 95) */
     --secondary-foreground: 0 0% 100%; /* rgb(255, 255, 255) */
