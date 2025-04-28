@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import logo from '@/assets/images/logo.svg'
+import { useNuxtApp } from '#app'
 
 const { t } = useI18n()
-const { contact, author } = useAppConfig()
+const { author } = useAppConfig()
+const { $settings } = useNuxtApp()
 </script>
 
 <template>
@@ -68,7 +70,7 @@ const { contact, author } = useAppConfig()
           <div class="flex justify-center md:justify-end items-center gap-2 md:gap-4">
             <!-- twitter -->
             <NuxtLink
-              :to="contact.twitter"
+              :to="$settings.x_link??''"
               external
               target="_blank"
               class="text-white flex justify-center items-center size-10 border rounded-full p-2 hover:bg-white/10 transition-colors duration-300"
@@ -78,7 +80,7 @@ const { contact, author } = useAppConfig()
             /></NuxtLink>
             <!-- instagram -->
             <NuxtLink
-              :to="contact.instagram"
+              :to="$settings.insta_link??''"
               external
               target="_blank"
               class="text-white flex justify-center items-center size-10 border rounded-full p-2 hover:bg-white/10 transition-colors duration-300"
@@ -88,7 +90,7 @@ const { contact, author } = useAppConfig()
             /></NuxtLink>
             <!-- facebook -->
             <NuxtLink
-              :to="contact.facebook"
+              :to="$settings.facebook_link??''"
               external
               target="_blank"
               class="text-white flex justify-center items-center size-10 border rounded-full p-2 hover:bg-white/10 transition-colors duration-300"
@@ -98,7 +100,7 @@ const { contact, author } = useAppConfig()
             /></NuxtLink>
             <!-- whatsapp -->
             <NuxtLink
-              :to="contact.whatsapp"
+              :to="`https://api.whatsapp.com/send?phone=${$settings.whatsapp_number??''}`"
               external
               target="_blank"
               class="text-white flex justify-center items-center size-10 border rounded-full p-2 hover:bg-white/10 transition-colors duration-300"
