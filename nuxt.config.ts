@@ -13,7 +13,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   runtimeConfig: {
     public: {
-      apiBase: 'http://landing.alqaeed-alsaree.tharadtech.com/api/',
+      apiBase: 'https://landing.qaeedsaree.tharadtech.com/api/',
     },
   },
   future: {

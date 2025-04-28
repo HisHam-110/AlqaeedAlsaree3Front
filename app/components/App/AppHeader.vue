@@ -101,7 +101,36 @@ watch(
                     as-child
                     variant="link"
                     class="relative justify-start text-2xl hover:no-underline"
-                  />
+                  >
+                    <NuxtLinkLocale
+                      :to="to"
+                      :class="[
+                        'relative before:content-[\'\'] before:absolute before:start-0 before:w-0.5 before:h-full before:transition-all',
+                        isActiveSection(id)
+                          ? 'before:bg-secondary text-secondary'
+                          : 'before:bg-transparent hover:before:bg-secondary/25',
+                      ]"
+                      @click="scrollToSection(id)"
+                    >
+                      {{ label }}
+                    </NuxtLinkLocale>
+                  </Button>
+                </div>
+                <div class="flex flex-col gap-4 mt-14">
+                  <Button
+                    as-child
+                    size="lg"
+                  >
+                    <NuxtLinkLocale
+                      to="#contact"
+                      external
+                      @click="scrollToSection('contact')"
+                    >
+                      {{ t("nav.contact_us") }}
+                    </NuxtLinkLocale>
+                  </Button>
+
+                  <AppLangSwitcher @change="isOpen = false" />
                 </div>
               </div>
             </SheetContent>
