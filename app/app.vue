@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ConfigProvider } from 'reka-ui'
 import { useSeoMeta, useHead, useLocaleHead, useI18n } from '#imports'
-import { Toaster } from '@/components/ui/toast'
 
 const { t } = useI18n()
 const head = useLocaleHead()

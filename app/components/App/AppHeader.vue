@@ -2,7 +2,6 @@
 import { useI18n, useSectionVisibility } from '#imports'
 import logo from '@/assets/images/logo.svg'
 import mobileLogo from '@/assets/images/mobile-logo.svg'
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 
 const { t, locale } = useI18n()
 const route = useRoute()

@@ -10,6 +10,12 @@ export default defineNuxtConfig({
     '@vueuse/nuxt',
     '@nuxtjs/i18n',
   ],
+  components: [
+    {
+      path: '~/components',
+      pathPrefix: false,
+    },
+  ],
   devtools: { enabled: true },
   runtimeConfig: {
     public: {
@@ -25,7 +31,6 @@ export default defineNuxtConfig({
       stylistic: true,
     },
   },
-
   fonts: {
     provider: 'google',
     families: [
@@ -62,7 +67,6 @@ export default defineNuxtConfig({
     },
     baseUrl: 'https://alqaeed-alsaree.com',
   },
-
   image: {
     quality: 85,
     format: ['avif', 'webp'],
