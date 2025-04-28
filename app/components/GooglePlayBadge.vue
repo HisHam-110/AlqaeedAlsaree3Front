@@ -1,14 +1,15 @@
 <script lang="ts" setup>
 import enBadge from '@/assets/images/badges/google-play-en.svg'
 import arBadge from '@/assets/images/badges/google-play-ar.svg'
+import { useNuxtApp } from '#app'
 
 const { locale } = useI18n()
-const { app } = useAppConfig()
+const { $settings } = useNuxtApp()
 </script>
 
 <template>
   <a
-    :href="app.android"
+    :href="$settings.google_play as string"
     target="_blank"
     class="bg-primary rounded-lg p-5 flex justify-center items-center"
   >
