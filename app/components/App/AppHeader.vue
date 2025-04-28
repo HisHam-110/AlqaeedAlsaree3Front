@@ -9,7 +9,7 @@ const isRtl = computed(() => locale.value === 'ar')
 
 const sections = computed(() => [
   { id: 'hero', to: '/#hero', label: t('nav.home') },
-  { id: 'feature', to: '/#feature', label: t('nav.features') },
+  { id: 'features', to: '/#features', label: t('nav.features') },
   { id: 'about', to: '/#about', label: t('nav.about') },
   { id: 'contact', to: '/#contact', label: t('nav.contact') },
 ])
