@@ -12,8 +12,6 @@ export async function useApi<T>(url: string, options?: NitroFetchOptions<NitroFe
     error.value = null
 
     try {
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-expect-error
       data.value = await $api<T>(
         url,
         options as NitroFetchOptions<NitroFetchRequest>,
