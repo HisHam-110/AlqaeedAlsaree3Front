@@ -4,13 +4,13 @@
 
 @layer base {
   :root {
-    --primary: 203 62% 22%; /* rgb(0, 51, 102) */
+    --primary: 159 95% 29%; /* rgb(4, 144, 95) */
     --primary-foreground: 0 0% 100%; /* rgb(255, 255, 255) */
-    --secondary: 188 56% 57%; /* rgb(51, 183, 204) */
+    --secondary: 34 100% 50%; /* rgb(255, 144, 0) */
     --secondary-foreground: 0 0% 100%; /* rgb(255, 255, 255) */
 
     --background: 0 0% 100%; /* rgb(255, 255, 255) */
-    --foreground: 0 0% 3.9%; /* rgb(10, 10, 10) */
+    --foreground: 159 96% 10%; /* rgb(1, 50, 33) */
     --card: 0 0% 100%; /* rgb(255, 255, 255) */
     --card-foreground: 0 0% 3.9%; /* rgb(10, 10, 10) */
     --popover: 0 0% 100%; /* rgb(255, 255, 255) */
@@ -47,18 +47,3 @@
   }
 }
 
-@layer utilities {
-  .title-underline {
-    @apply relative before:content-[''] before:absolute before:left-0 before:-bottom-1 before:w-full before:h-[40px] before:bg-[#FFD731] before:-z-10;
-  }
-
-  /* LTR direction */
-  :root:not([dir="rtl"]) .title-underline {
-    @apply before:clip-path-polygon-title-ltr;
-  }
-
-  /* RTL direction */
-  [dir="rtl"] .title-underline {
-    @apply before:right-0 before:left-auto before:clip-path-polygon-title-rtl;
-  }
-}

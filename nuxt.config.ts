@@ -9,6 +9,13 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@vueuse/nuxt',
     '@nuxtjs/i18n',
+    'nuxt-aos',
+  ],
+  components: [
+    {
+      path: '~/components',
+      pathPrefix: false,
+    },
   ],
   devtools: { enabled: true },
   runtimeConfig: {
@@ -20,12 +27,15 @@ export default defineNuxtConfig({
     compatibilityVersion: 4,
   },
   compatibilityDate: '2024-11-01',
+  aos: {
+    once: true,
+    debounceDelay: 20,
+  },
   eslint: {
     config: {
       stylistic: true,
     },
   },
-
   fonts: {
     provider: 'google',
     families: [
@@ -62,7 +72,6 @@ export default defineNuxtConfig({
     },
     baseUrl: 'https://alqaeed-alsaree.com',
   },
-
   image: {
     quality: 85,
     format: ['avif', 'webp'],
