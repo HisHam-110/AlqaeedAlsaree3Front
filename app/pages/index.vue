@@ -14,5 +14,6 @@ useHead(() => ({
     <HeroSection />
     <FeaturesSection />
     <AboutSection />
+    <StatisticsSection />
   </div>
 </template>
