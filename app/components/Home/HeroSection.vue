@@ -7,7 +7,7 @@ const { t, locale } = useI18n()
 <template>
   <section
     id="hero"
-    class="py-16"
+    class="pt-16"
   >
     <div class="container">
       <div class="grid lg:grid-cols-3 gap-8">

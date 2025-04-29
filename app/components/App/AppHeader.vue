@@ -46,7 +46,7 @@ watch(
           <img
             :src="$settings.header_logo as string ?? logo"
             alt="AlQaeed Logo"
-            width="144"
+            width="44"
             height="44"
             class="hidden sm:block"
           >
@@ -90,7 +90,7 @@ watch(
                       <img
                         :src="$settings.header_logo as string ?? logo"
                         alt="AlQaeed Logo"
-                        width="140"
+                        width="40"
                         height="40"
                       >
                     </NuxtLinkLocale>

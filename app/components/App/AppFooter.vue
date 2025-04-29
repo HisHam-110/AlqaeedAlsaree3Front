@@ -43,7 +43,7 @@ const { $settings } = useNuxtApp()
             <img
               :src="$settings.footer_logo as string ?? logo"
               alt="Alqaeed Alsarei Logo"
-              width="144"
+              width="44"
               height="44"
             >
           </div>
