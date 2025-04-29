@@ -2,11 +2,15 @@
 import { useI18n, useSectionVisibility } from '#imports'
 import logo from '@/assets/images/logo.svg'
 import mobileLogo from '@/assets/images/mobile-logo.svg'
+import { useNuxtApp } from '#app'
 
 const { t, locale } = useI18n()
 const route = useRoute()
 const isRtl = computed(() => locale.value === 'ar')
+const { $settings } = useNuxtApp()
+const config = useRuntimeConfig()
 
+const apiBase = config.public.apiBase
 const sections = computed(() => [
   { id: 'hero', to: '/#hero', label: t('nav.home') },
   { id: 'features', to: '/#features', label: t('nav.features') },
@@ -42,14 +46,14 @@ watch(
           class="flex items-center focus-visible:outline-none"
         >
           <img
-            :src="logo"
+            :src="$settings.header_logo?apiBase + $settings.header_logo:logo"
             alt="AlQaeed Logo"
             width="144"
             height="44"
             class="hidden sm:block"
           >
           <img
-            :src="mobileLogo"
+            :src="$settings.header_logo?apiBase + $settings.header_logo:mobileLogo"
             alt="AlQaeed Logo"
             width="44"
             height="44"
@@ -86,7 +90,7 @@ watch(
                       class="flex items-center focus-visible:outline-none"
                     >
                       <img
-                        :src="logo"
+                        :src="$settings.header_logo?apiBase + $settings.header_logo:logo"
                         alt="AlQaeed Logo"
                         width="140"
                         height="40"
