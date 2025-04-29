@@ -13,7 +13,7 @@ const features = [
 
 <template>
   <section
-    id="feature"
+    id="features"
     class="pb-10"
   >
     <div class="container">
@@ -32,16 +32,10 @@ const features = [
 
         <!-- features -->
         <div class="lg:col-span-2 text-center lg:text-start -mt-4 lg:mt-4">
-          <h2 class="title-underline text-primary text-2xl md:text-4xl font-bold inline-block mb-11">
+          <h2 class="border-b-[5px] border-primary pb-2 text-foreground text-2xl md:text-4xl font-bold inline-block mb-10">
             {{ t('landing.feature.our_features') }}
           </h2>
-          <p
-            data-aos="fade-up"
-            class="text-muted-foreground text-xl font-medium mb-20"
-          >
-            {{ t('landing.feature.features_description') }}
-          </p>
-          <div class="mt-6 flex flex-col gap-5">
+          <div class="flex flex-col gap-5">
             <div
               v-for="(feature, index) in features"
               :key="index"
