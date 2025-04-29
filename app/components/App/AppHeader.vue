@@ -8,9 +8,7 @@ const { t, locale } = useI18n()
 const route = useRoute()
 const isRtl = computed(() => locale.value === 'ar')
 const { $settings } = useNuxtApp()
-const config = useRuntimeConfig()
 
-const apiBase = config.public.apiBase
 const sections = computed(() => [
   { id: 'hero', to: '/#hero', label: t('nav.home') },
   { id: 'features', to: '/#features', label: t('nav.features') },
@@ -46,14 +44,14 @@ watch(
           class="flex items-center focus-visible:outline-none"
         >
           <img
-            :src="$settings.header_logo?apiBase + $settings.header_logo:logo"
+            :src="$settings.header_logo as string ?? logo"
             alt="AlQaeed Logo"
             width="144"
             height="44"
             class="hidden sm:block"
           >
           <img
-            :src="$settings.header_logo?apiBase + $settings.header_logo:mobileLogo"
+            :src="$settings.header_logo as string ?? mobileLogo"
             alt="AlQaeed Logo"
             width="44"
             height="44"
@@ -90,7 +88,7 @@ watch(
                       class="flex items-center focus-visible:outline-none"
                     >
                       <img
-                        :src="$settings.header_logo?apiBase + $settings.header_logo:logo"
+                        :src="$settings.header_logo as string ?? logo"
                         alt="AlQaeed Logo"
                         width="140"
                         height="40"

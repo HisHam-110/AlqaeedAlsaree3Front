@@ -5,9 +5,6 @@ import { useNuxtApp } from '#app'
 const { t } = useI18n()
 const { author } = useAppConfig()
 const { $settings } = useNuxtApp()
-const config = useRuntimeConfig()
-
-const apiBase = config.public.apiBase
 </script>
 
 <template>
@@ -44,7 +41,7 @@ const apiBase = config.public.apiBase
         <div class="grid grid-cols-1 md:grid-cols-3 place-content-between gap-4">
           <div class="flex md:justify-start justify-center">
             <img
-              :src="$settings.footer_logo?apiBase + $settings.footer_logo:logo"
+              :src="$settings.footer_logo as string ?? logo"
               alt="Alqaeed Alsarei Logo"
               width="144"
               height="44"
