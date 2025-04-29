@@ -9,6 +9,7 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@vueuse/nuxt',
     '@nuxtjs/i18n',
+    'nuxt-aos',
   ],
   components: [
     {
@@ -26,6 +27,10 @@ export default defineNuxtConfig({
     compatibilityVersion: 4,
   },
   compatibilityDate: '2024-11-01',
+  aos: {
+    once: true,
+    debounceDelay: 20,
+  },
   eslint: {
     config: {
       stylistic: true,

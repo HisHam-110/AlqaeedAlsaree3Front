@@ -1,14 +1,26 @@
 <script setup>
+import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { fetchFeatures } from '@/services/api/features'
 
 const { t, locale } = useI18n()
 
-const features = [
-  { key: 'drinking_water' },
-  { key: 'irrigation_water' },
-  { key: 'feature_quality' },
-  { key: 'fast_delivery' },
-]
+const features = ref([])
+const loading = ref(false)
+
+onMounted(async () => {
+  try {
+    loading.value = true
+    const { data } = await fetchFeatures()
+    features.value = data.value?.data ?? []
+  }
+  catch (error) {
+    console.error('Failed to fetch features:', error)
+  }
+  finally {
+    loading.value = false
+  }
+})
 </script>
 
 <template>
@@ -33,13 +45,13 @@ const features = [
         <!-- features -->
         <div class="lg:col-span-2 text-center lg:text-start -mt-4 lg:mt-4">
           <h2 class="border-b-[5px] border-primary pb-2 text-foreground text-2xl md:text-4xl font-bold inline-block mb-10">
-            {{ t('landing.feature.our_features') }}
+            {{ t('landing.features.our_features') }}
           </h2>
           <div class="flex flex-col gap-5">
             <div
               v-for="(feature, index) in features"
               :key="index"
-              class="flex items-center md:flex-row flex-col gap-3"
+              class="flex items-center md:justify-start justify-center gap-3"
               data-aos="fade-up"
               data-aos-delay="100"
             >
@@ -50,7 +62,7 @@ const features = [
               />
               <div>
                 <p class="text-[24px]">
-                  {{ t(`landing.feature.${feature.key}`) }}
+                  {{ feature.title }}
                 </p>
               </div>
             </div>
