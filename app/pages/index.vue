@@ -13,5 +13,6 @@ useHead(() => ({
   <div class="min-h-80">
     <HeroSection />
     <FeaturesSection />
+    <AboutSection />
   </div>
 </template>

@@ -1,6 +1,4 @@
 <script setup>
-import { ref, onMounted } from 'vue'
-import { useI18n } from 'vue-i18n'
 import { fetchFeatures } from '@/services/api/features'
 import FeaturesSkeleton from '@/components/Skeltons/FeaturesSkelton.vue'
 
@@ -55,7 +53,7 @@ onMounted(async () => {
           <div class="flex flex-col gap-5">
             <div
               v-for="(feature, index) in features"
-              :key="index"
+              :key="`feature-${index}`"
               class="flex items-center md:justify-start justify-center gap-3"
               data-aos="fade-up"
               data-aos-delay="100"
