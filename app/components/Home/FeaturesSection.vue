@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { fetchFeatures } from '@/services/api/features'
+import FeaturesSkeleton from '@/components/Skeltons/FeaturesSkelton.vue'
 
 const { t, locale } = useI18n()
 
@@ -28,7 +29,11 @@ onMounted(async () => {
     id="features"
     class="pb-10"
   >
-    <div class="container">
+    <FeaturesSkeleton v-if="loading" />
+    <div
+      v-else
+      class="container"
+    >
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 justify-between">
         <!-- image -->
         <div class="hidden lg:col-span-3 lg:flex justify-center">
