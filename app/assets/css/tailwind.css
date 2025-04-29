@@ -6,7 +6,7 @@
   :root {
     --primary: 159 95% 29%; /* rgb(4, 144, 95) */
     --primary-foreground: 0 0% 100%; /* rgb(255, 255, 255) */
-    --secondary: 162 92% 31%; /* rgb(4, 144, 95) */
+    --secondary: 34 100% 50%; /* rgb(255, 144, 0) */
     --secondary-foreground: 0 0% 100%; /* rgb(255, 255, 255) */
 
     --background: 0 0% 100%; /* rgb(255, 255, 255) */
@@ -49,7 +49,7 @@
 
 @layer utilities {
   .title-underline {
-    @apply relative before:content-[''] before:absolute before:left-0 before:-bottom-1 before:w-full before:h-[40px] before:bg-[#FFD731] before:-z-10;
+    @apply relative before:content-[''] before:absolute before:left-0 before:-bottom-1 before:w-full before:h-[40px] before:bg-[#FF9000] before:-z-10;
   }
 
   /* LTR direction */
