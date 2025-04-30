@@ -1,3 +1,7 @@
+<script setup>
+const { locale } = useI18n()
+</script>
+
 <template>
   <section
     id="contact"
@@ -16,6 +20,7 @@
             height="430"
             width="416"
             format="webp"
+            :class="locale === 'en' && 'scale-x-[-1]' "
           />
         </div>
         <!-- form -->
