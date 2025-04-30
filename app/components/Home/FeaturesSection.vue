@@ -25,7 +25,7 @@ onMounted(async () => {
 <template>
   <section
     id="features"
-    class="pb-10"
+    class="py-10"
   >
     <FeaturesSkeleton v-if="loading" />
     <div

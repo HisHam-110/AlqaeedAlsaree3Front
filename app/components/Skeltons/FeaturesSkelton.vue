@@ -1,7 +1,7 @@
 <template>
   <section
     id="features-skeleton"
-    class="pb-10 animate-pulse"
+    class="py-10 animate-pulse"
   >
     <div class="container">
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 justify-between">

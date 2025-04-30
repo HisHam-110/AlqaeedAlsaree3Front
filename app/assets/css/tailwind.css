@@ -43,7 +43,7 @@
   }
 
   body {
-    @apply font-almarai bg-background text-foreground;
+    @apply font-cairo bg-background text-foreground;
   }
 }
 
