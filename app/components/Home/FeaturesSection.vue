@@ -3,6 +3,7 @@ import { fetchFeatures } from '@/services/api/features'
 import FeaturesSkeleton from '@/components/Skeltons/FeaturesSkelton.vue'
 
 const { t, locale } = useI18n()
+const { $settings } = useNuxtApp()
 
 const features = ref([])
 const loading = ref(false)
@@ -37,7 +38,7 @@ onMounted(async () => {
         <div class="hidden lg:col-span-3 lg:flex justify-center">
           <NuxtImg
             data-aos="fade-up"
-            :src="locale === 'ar' ? '/images/screens/features-screen-ar.png' : '/images/screens/features-screen-en.png'"
+            :src="locale === 'ar' ? $settings.Survice_image : $settings.Service_image"
             alt="App preview"
             height="464"
             width="522"
