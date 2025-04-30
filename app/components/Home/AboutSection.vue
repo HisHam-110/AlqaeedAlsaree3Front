@@ -41,8 +41,8 @@ onMounted(async () => {
             data-aos="fade-up"
             :src="
               locale === 'ar'
-                ? '/images/screens/about-screen-ar.png'
-                : '/images/screens/about-screen-en.png'
+                ? $settings.About_us_image
+                : $settings.About_us_image_english
             "
             alt="About Image"
             format="webp"
