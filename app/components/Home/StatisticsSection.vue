@@ -6,6 +6,7 @@ import CountBoxSkelton from '@/components/Skeltons/CountBoxSkelton.vue'
 
 const stats = ref([])
 const loading = ref(true)
+const error = ref(false)
 
 onMounted(async () => {
   try {
@@ -13,6 +14,7 @@ onMounted(async () => {
     stats.value = data.value?.data ?? []
   }
   catch (error) {
+    error.value = true
     console.error('Failed to fetch statistics:', error)
   }
   finally {
@@ -26,7 +28,11 @@ onMounted(async () => {
     id="state"
     class="py-16"
   >
-    <div class="container">
+    <LoadingError v-if="error" />
+    <div
+      v-else
+      class="container"
+    >
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
         <template v-if="loading">
           <CountBoxSkelton

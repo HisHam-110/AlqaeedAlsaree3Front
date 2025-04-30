@@ -11,4 +11,7 @@ export default {
   contact: {
     title: 'Contact Us',
   },
+  loading_error: {
+    description: 'An error occurred while loading the data. Please try again.',
+  },
 }

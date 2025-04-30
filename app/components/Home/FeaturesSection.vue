@@ -7,6 +7,7 @@ const { $settings } = useNuxtApp()
 
 const features = ref([])
 const loading = ref(false)
+const error = ref(false)
 
 onMounted(async () => {
   try {
@@ -15,6 +16,7 @@ onMounted(async () => {
     features.value = data.value?.data ?? []
   }
   catch (error) {
+    error.value = true
     console.error('Failed to fetch features:', error)
   }
   finally {
@@ -29,6 +31,7 @@ onMounted(async () => {
     class="py-10"
   >
     <FeaturesSkeleton v-if="loading" />
+    <LoadingError v-else-if="error" />
     <div
       v-else
       class="container"

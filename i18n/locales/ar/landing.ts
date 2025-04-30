@@ -11,4 +11,7 @@ export default {
   contact: {
     title: 'تواصل معنا',
   },
+  loading_error: {
+    description: 'حدث خطأ أثناء تحميل البيانات. يرجى المحاولة مرة أخرى.',
+  },
 }
