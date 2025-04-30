@@ -16,5 +16,6 @@ useHead(() => ({
     <PromoSection />
     <AboutSection />
     <StatisticsSection />
+    <ContactUs />
   </div>
 </template>
