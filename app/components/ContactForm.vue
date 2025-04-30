@@ -52,51 +52,73 @@ const onSubmit = handleSubmit(async (values) => {
 <template>
   <form @submit.prevent="onSubmit">
     <div class="grid grid-cols-1 gap-6 mb-8">
-      <!-- email -->
-      <AppFormField
-        name="email"
-        required
-      >
-        <template #default="{ componentField }">
-          <Input
-            type="email"
-            class="py-7 text-lg placeholder:text-muted-foreground/75 border-border focus-visible:ring-border"
-            :placeholder="t('forms.contact.email')"
-            v-bind="componentField"
-            :disabled="isSubmitting"
-          />
-        </template>
-      </AppFormField>
-
       <!-- name -->
       <AppFormField
         name="name"
         required
       >
         <template #default="{ componentField }">
-          <Input
-            type="text"
-            class="py-7 text-lg placeholder:text-muted-foreground/75 border-border focus-visible:ring-border"
-            :placeholder="t('forms.contact.full_name')"
-            v-bind="componentField"
-            :disabled="isSubmitting"
-          />
+          <div class="relative">
+            <span class="absolute start-3 top-[55%] -translate-y-1/2 text-muted-foreground">
+              <Icon
+                name="mdi:account-outline"
+                class="w-7 h-10 text-gray-400"
+              />
+            </span>
+            <Input
+              type="text"
+              class="py-7 ps-10 text-lg placeholder:text-muted-foreground/75 border-border focus-visible:ring-border"
+              :placeholder="t('forms.contact.full_name')"
+              v-bind="componentField"
+              :disabled="isSubmitting"
+            />
+          </div>
         </template>
       </AppFormField>
-
+      <!-- email -->
+      <AppFormField
+        name="email"
+        required
+      >
+        <template #default="{ componentField }">
+          <div class="relative">
+            <span class="absolute start-3 top-[55%] -translate-y-1/2 text-muted-foreground">
+              <Icon
+                name="mdi:email-outline"
+                class="w-6 h-6 text-gray-400"
+              />
+            </span>
+            <Input
+              type="email"
+              class="py-7 ps-10 text-lg placeholder:text-muted-foreground/75 border-border focus-visible:ring-border"
+              :placeholder="t('forms.contact.email')"
+              v-bind="componentField"
+              :disabled="isSubmitting"
+            />
+          </div>
+        </template>
+      </AppFormField>
       <!-- message -->
       <AppFormField
         name="message"
         required
       >
         <template #default="{ componentField }">
-          <Textarea
-            v-bind="componentField"
-            :placeholder="t('forms.contact.message')"
-            class="resize-none text-lg placeholder:text-muted-foreground/75 border-border focus-visible:ring-border"
-            rows="7"
-            :disabled="isSubmitting"
-          />
+          <div class="relative">
+            <span class="absolute start-3 top-3 text-muted-foreground">
+              <Icon
+                name="mdi:message-outline"
+                class="w-6 h-6 text-gray-400"
+              />
+            </span>
+            <Textarea
+              v-bind="componentField"
+              :placeholder="t('forms.contact.message')"
+              class="resize-none ps-10 text-lg placeholder:text-muted-foreground/75 border-border focus-visible:ring-border"
+              rows="7"
+              :disabled="isSubmitting"
+            />
+          </div>
         </template>
       </AppFormField>
 
