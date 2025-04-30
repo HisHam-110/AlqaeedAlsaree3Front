@@ -13,7 +13,7 @@ const { t, locale } = useI18n()
           {{ t('landing.contact.title') }}
         </h2>
       </div>
-      <div class="grid grid-cols-1 lg:grid-cols-5 gap-16 py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-16 py-16 lg:border border-border rounded-xl lg:p-10">
         <!-- image -->
         <div
           class="lg:col-span-2 flex justify-center lg:justify-start items-center lg:items-start flex-col order-2 lg:order-1"
