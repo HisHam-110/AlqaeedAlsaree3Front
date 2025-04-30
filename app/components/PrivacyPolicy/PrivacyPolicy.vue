@@ -12,7 +12,7 @@ defineProps<{
   >
     <!-- Header Section -->
     <div
-      class="bg-[##E6F4EF] rounded-[40px] px-2 py-24 md:py-[133px] h-[300px] flex items-center justify-center"
+      class="bg-[#E6F4EF] rounded-[40px] px-2 py-24 md:py-[133px] h-[300px] flex items-center justify-center"
     >
       <h2
         class="text-4xl lg:text-5xl font-bold text-primary text-center"
