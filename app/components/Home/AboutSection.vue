@@ -3,6 +3,7 @@ import { fetchAbout } from '@/services/api/about'
 import FeaturesSkeleton from '@/components/Skeltons/FeaturesSkelton.vue'
 
 const { t, locale } = useI18n()
+const { $settings } = useNuxtApp()
 
 const about = ref([])
 const loading = ref(false)
@@ -61,7 +62,7 @@ onMounted(async () => {
             class="text-muted-foreground mb-10 text-xl"
             data-aos="fade-up"
           >
-            {{ t("landing.about.description") }}
+            {{ $settings.About_us_Description[locale] }}
           </p>
 
           <div class="text-neutral-800 font-medium text-2xl">
