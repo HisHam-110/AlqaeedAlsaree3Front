@@ -8,4 +8,7 @@ export default {
   about: {
     title: 'فرصتك لزيادة دخلك مع كل توصيل!',
   },
+  contact: {
+    title: 'تواصل معنا',
+  },
 }

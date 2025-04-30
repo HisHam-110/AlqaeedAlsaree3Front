@@ -8,4 +8,7 @@ export default {
   about: {
     title: 'Your chance to increase your income with every delivery!',
   },
+  contact: {
+    title: 'Contact Us',
+  },
 }

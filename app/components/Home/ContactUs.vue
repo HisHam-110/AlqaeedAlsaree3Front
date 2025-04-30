@@ -1,5 +1,5 @@
 <script setup>
-const { locale } = useI18n()
+const { t, locale } = useI18n()
 </script>
 
 <template>
@@ -8,6 +8,11 @@ const { locale } = useI18n()
     class="py-16"
   >
     <div class="container">
+      <div class="text-center">
+        <h2 class="border-b-[5px] border-primary pb-2 text-foreground text-2xl md:text-3xl font-bold inline-block mb-5">
+          {{ t('landing.contact.title') }}
+        </h2>
+      </div>
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-16 py-16">
         <!-- image -->
         <div
