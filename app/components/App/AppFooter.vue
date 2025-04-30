@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import logo from '@/assets/images/logo.svg'
-import { useNuxtApp } from '#app'
 
 const { t } = useI18n()
 const { author } = useAppConfig()
@@ -53,7 +52,7 @@ const { $settings } = useNuxtApp()
           >
             <!-- term -->
             <NuxtLinkLocale
-              to="/terms-of-use"
+              to="/privacy-policy"
               class="hover:underline underline-offset-8"
             >
               {{ t('footer.privacy_policy') }}
