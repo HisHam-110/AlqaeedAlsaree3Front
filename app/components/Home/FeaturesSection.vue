@@ -3,9 +3,11 @@ import { fetchFeatures } from '@/services/api/features'
 import FeaturesSkeleton from '@/components/Skeltons/FeaturesSkelton.vue'
 
 const { t, locale } = useI18n()
+const { $settings } = useNuxtApp()
 
 const features = ref([])
 const loading = ref(false)
+const error = ref(false)
 
 onMounted(async () => {
   try {
@@ -14,6 +16,7 @@ onMounted(async () => {
     features.value = data.value?.data ?? []
   }
   catch (error) {
+    error.value = true
     console.error('Failed to fetch features:', error)
   }
   finally {
@@ -25,9 +28,10 @@ onMounted(async () => {
 <template>
   <section
     id="features"
-    class="pb-10"
+    class="py-10"
   >
     <FeaturesSkeleton v-if="loading" />
+    <LoadingError v-else-if="error" />
     <div
       v-else
       class="container"
@@ -37,7 +41,7 @@ onMounted(async () => {
         <div class="hidden lg:col-span-3 lg:flex justify-center">
           <NuxtImg
             data-aos="fade-up"
-            :src="locale === 'ar' ? '/images/screens/features-screen-ar.png' : '/images/screens/features-screen-en.png'"
+            :src="locale === 'ar' ? $settings.Survice_image : $settings.Service_image"
             alt="App preview"
             height="464"
             width="522"

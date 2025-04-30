@@ -11,7 +11,7 @@ const { $settings } = useNuxtApp()
   <a
     :href="$settings.app_store as string"
     target="_blank"
-    class="bg-primary rounded-lg p-5 flex justify-center items-center"
+    class="bg-foreground rounded-lg p-5 flex justify-center items-center"
   >
     <img
       :src="locale === 'ar' ? arBadge : enBadge"

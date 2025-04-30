@@ -62,7 +62,7 @@ export default {
         },
       },
       fontFamily: {
-        almarai: ['Almarai', ...defaultTheme.fontFamily.sans],
+        cairo: ['Cairo', ...defaultTheme.fontFamily.sans],
       },
     },
   },

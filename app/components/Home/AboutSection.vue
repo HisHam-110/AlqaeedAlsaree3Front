@@ -3,9 +3,11 @@ import { fetchAbout } from '@/services/api/about'
 import FeaturesSkeleton from '@/components/Skeltons/FeaturesSkelton.vue'
 
 const { t, locale } = useI18n()
+const { $settings } = useNuxtApp()
 
 const about = ref([])
 const loading = ref(false)
+const error = ref(false)
 
 onMounted(async () => {
   try {
@@ -14,6 +16,7 @@ onMounted(async () => {
     about.value = data.value?.data ?? []
   }
   catch (error) {
+    error.value = true
     console.error('Failed to fetch about:', error)
   }
   finally {
@@ -25,9 +28,10 @@ onMounted(async () => {
 <template>
   <section
     id="about"
-    class="pb-10"
+    class="py-10"
   >
     <FeaturesSkeleton v-if="loading" />
+    <LoadingError v-else-if="error" />
     <div
       v-else
       class="container"
@@ -40,8 +44,8 @@ onMounted(async () => {
             data-aos="fade-up"
             :src="
               locale === 'ar'
-                ? '/images/screens/about-screen-ar.png'
-                : '/images/screens/about-screen-en.png'
+                ? $settings.About_us_image
+                : $settings.About_us_image_english
             "
             alt="About Image"
             format="webp"
@@ -61,7 +65,7 @@ onMounted(async () => {
             class="text-muted-foreground mb-10 text-xl"
             data-aos="fade-up"
           >
-            {{ t("landing.about.description") }}
+            {{ $settings.About_us_Description[locale] }}
           </p>
 
           <div class="text-neutral-800 font-medium text-2xl">
