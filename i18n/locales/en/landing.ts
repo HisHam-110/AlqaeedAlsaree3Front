@@ -1,4 +1,7 @@
 export default {
+  hero: {
+    title: 'Buy, sell, and communicate everything in one app!',
+  },
   features: {
     our_features: 'App Features',
   },

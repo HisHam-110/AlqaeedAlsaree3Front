@@ -1,7 +1,8 @@
-<script setup lang="ts">
+<script setup>
 import { useI18n } from 'vue-i18n'
 
 const { t, locale } = useI18n()
+const { $settings } = useNuxtApp()
 </script>
 
 <template>
@@ -14,22 +15,14 @@ const { t, locale } = useI18n()
         <!-- content -->
         <div class="lg:col-span-2 text-center lg:text-start">
           <h1
-            class="text-5xl 4xl:text-6xl font-bold text-primary mb-4 inline-block"
+            class="text-4xl 4xl:text-5xl font-bold text-primary mb-4 inline-block max-w-xl"
           >
-            {{ t("landing.hero.app_name") }}
+            {{ t("landing.hero.title") }}
           </h1>
-          <div class="text-3xl lg:text-4xl 4xl:text-5xl text-primary">
-            <p class="my-6">
-              {{ t("landing.hero.app_description") }}
-            </p>
-            <p>
-              {{ t("landing.hero.water_security") }}
-            </p>
-          </div>
           <p
             class="text-muted-foreground mt-6 lg:mt-12 text-base max-w-xl text-pretty"
           >
-            {{ t("landing.hero.app_details") }}
+            {{ $settings.Home_Description[locale] }}
           </p>
           <div
             class="flex justify-center lg:justify-start flex-wrap gap-4 mt-10 lg:mt-20"
@@ -44,8 +37,8 @@ const { t, locale } = useI18n()
           <NuxtImg
             :src="
               locale === 'ar'
-                ? '/img/screens/hero-screen-ar.png'
-                : '/img/screens/hero-screen-en.png'
+                ? $settings.home_image
+                : $settings.home_image_english
             "
             alt="App Mockup"
             height="630"

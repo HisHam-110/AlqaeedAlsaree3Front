@@ -40,7 +40,7 @@ export default defineNuxtConfig({
     provider: 'google',
     families: [
       {
-        name: 'Almarai',
+        name: 'Cairo',
         weights: ['400', '500', '700'],
       },
     ],
