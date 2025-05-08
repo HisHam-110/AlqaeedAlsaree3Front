@@ -56,7 +56,7 @@ onMounted(async () => {
               class="text-primary size-[41px]"
             />
             <CounterAnimation
-              :number="stat.value"
+              :number="stat.number"
               class="text-[36px] font-bold text-primary mt-2"
             />
             <span class="text-primary text-[26px]">{{ stat.title }}</span>
