@@ -2,7 +2,7 @@
 import { fetchAbout } from '@/services/api/about'
 import FeaturesSkeleton from '@/components/Skeltons/FeaturesSkelton.vue'
 
-const { t, locale } = useI18n()
+const { locale } = useI18n()
 const { $settings } = useNuxtApp()
 
 const about = ref([])
@@ -58,7 +58,7 @@ onMounted(async () => {
             <h2
               class="text-neutral-800 inline-block text-pretty leading-relaxed"
             >
-              {{ t("landing.about.title") }}
+              {{ $settings.About_us_Title[locale] }}
             </h2>
           </div>
           <p

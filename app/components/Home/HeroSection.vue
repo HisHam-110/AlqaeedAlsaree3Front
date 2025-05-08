@@ -1,7 +1,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 
-const { t, locale } = useI18n()
+const { locale } = useI18n()
 const { $settings } = useNuxtApp()
 </script>
 
@@ -17,7 +17,7 @@ const { $settings } = useNuxtApp()
           <h1
             class="text-4xl 4xl:text-5xl font-bold text-primary mb-4 inline-block max-w-xl"
           >
-            {{ t("landing.hero.title") }}
+            {{ $settings.Home_Title[locale] }}
           </h1>
           <p
             class="text-muted-foreground mt-6 lg:mt-12 text-base max-w-xl text-pretty"
