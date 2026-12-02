@@ -44,14 +44,14 @@ watch(
           class="flex items-center focus-visible:outline-none"
         >
           <img
-            :src="$settings.header_logo as string ?? logo"
+            :src="$settings.logo || logo"
             alt="AlQaeed Logo"
             width="44"
             height="44"
             class="hidden sm:block"
           >
           <img
-            :src="$settings.header_logo as string ?? mobileLogo"
+            :src="$settings.logo || mobileLogo"
             alt="AlQaeed Logo"
             width="44"
             height="44"
@@ -88,7 +88,7 @@ watch(
                       class="flex items-center focus-visible:outline-none"
                     >
                       <img
-                        :src="$settings.header_logo as string ?? logo"
+                        :src="$settings.logo || logo"
                         alt="AlQaeed Logo"
                         width="40"
                         height="40"

@@ -1,5 +1,11 @@
-<script setup>
-const { locale } = useI18n()
+<script setup lang="ts">
+import type { Hero } from '~/types/landing'
+
+defineProps<{
+  hero?: Hero
+}>()
+
+const { t, locale } = useI18n()
 const { $settings } = useNuxtApp()
 </script>
 
@@ -14,13 +20,13 @@ const { $settings } = useNuxtApp()
         class="text-2xl md:text-3xl font-bold"
         data-aos="fade-up"
       >
-        {{ $settings.Service_Description[locale] }}
+        {{ hero?.cta_text || t('footer.download_now') }}
       </h2>
       <p
         class="text-md text-balance mt-4"
         data-aos="fade-up"
       >
-        {{ $settings.InvitationـDescription[locale] }}
+        {{ hero?.subtitle }}
       </p>
       <!-- images & screens -->
       <div
@@ -28,29 +34,11 @@ const { $settings } = useNuxtApp()
         data-aos="zoom-in"
       >
         <NuxtImg
-          :src="
-            locale === 'ar'
-              ? '/images/screens/promo-sm-screen-ar.png'
-              : '/images/screens/promo-sm-screen-en.png'
-          "
+          :src="`/images/screens/promo-sm-screen-${locale}.png`"
           alt="Promo Image"
           format="webp"
           width="355"
           height="717"
-          class="lg:hidden"
-        />
-
-        <NuxtImg
-          :src="
-            locale === 'ar'
-              ? $settings.Group_image
-              : $settings.Group_image_english
-          "
-          alt="Promo Image"
-          format="webp"
-          width="1656"
-          height="785"
-          class="hidden lg:block"
         />
       </div>
       <!-- download the app -->
@@ -59,7 +47,7 @@ const { $settings } = useNuxtApp()
         data-aos="zoom-in"
       >
         <p class="text-2xl my-12">
-          {{ $settings.contact_Description[locale] }}
+          {{ $settings.contact_info.description }}
         </p>
         <div class="flex flex-wrap justify-center items-center gap-y-4 gap-x-8">
           <AppStoreBadge />

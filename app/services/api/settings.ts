@@ -1,11 +1,8 @@
-export async function fetchSettings() {
-  const { data, error, loading, refresh } = await useApi('/settings', {
-    method: 'GET',
-  })
+import type { ApiEnvelope, LandingSettings } from '~/types/landing'
 
-  if (error.value) {
-    throw useSanctumError(error.value)
-  }
+export async function fetchSettings(): Promise<LandingSettings> {
+  const { $api } = useNuxtApp()
+  const response = await $api<ApiEnvelope<LandingSettings>>('settings')
 
-  return { data, loading, refresh }
+  return response.data
 }

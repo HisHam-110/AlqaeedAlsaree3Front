@@ -1,8 +1,11 @@
-<script setup>
-import { useI18n } from 'vue-i18n'
+<script setup lang="ts">
+import type { Hero } from '~/types/landing'
 
-const { locale } = useI18n()
-const { $settings } = useNuxtApp()
+defineProps<{
+  hero?: Hero
+}>()
+
+const { t, locale } = useI18n()
 </script>
 
 <template>
@@ -17,12 +20,12 @@ const { $settings } = useNuxtApp()
           <h1
             class="text-4xl 4xl:text-5xl font-bold text-primary mb-4 inline-block max-w-xl"
           >
-            {{ $settings.Home_Title[locale] }}
+            {{ hero?.title || t('landing.hero.title') }}
           </h1>
           <p
             class="text-muted-foreground mt-6 lg:mt-12 text-base max-w-xl text-pretty"
           >
-            {{ $settings.Home_Description[locale] }}
+            {{ hero?.subtitle }}
           </p>
           <div
             class="flex justify-center lg:justify-start flex-wrap gap-4 mt-10 lg:mt-20"
@@ -35,16 +38,11 @@ const { $settings } = useNuxtApp()
         <!-- image mockup -->
         <div>
           <NuxtImg
-            :src="
-              locale === 'ar'
-                ? $settings.home_image
-                : $settings.home_image_english
-            "
+            :src="hero?.image || `/images/screens/promo-sm-screen-${locale}.png`"
             alt="App Mockup"
             height="630"
             width="485"
-            class="mx-auto"
-            format="webp"
+            class="mx-auto max-h-[630px] w-auto"
           />
         </div>
       </div>

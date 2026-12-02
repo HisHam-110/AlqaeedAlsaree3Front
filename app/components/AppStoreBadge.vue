@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import enBadge from '@/assets/images/badges/app-store-en.svg'
 import arBadge from '@/assets/images/badges/app-store-ar.svg'
-import { useNuxtApp } from '#app'
 
 const { locale } = useI18n()
 const { $settings } = useNuxtApp()
@@ -9,8 +8,9 @@ const { $settings } = useNuxtApp()
 
 <template>
   <a
-    :href="$settings.app_store as string"
+    :href="$settings.app_links.app_store ?? undefined"
     target="_blank"
+    rel="noopener"
     class="bg-foreground rounded-lg p-5 flex justify-center items-center"
   >
     <img
@@ -22,5 +22,3 @@ const { $settings } = useNuxtApp()
     >
   </a>
 </template>
-
-<style scoped></style>

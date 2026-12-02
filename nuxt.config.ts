@@ -21,7 +21,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   runtimeConfig: {
     public: {
-      apiBase: 'https://landing.qaeedsaree.tharadtech.com/api/',
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'https://alqaeed-almethaly-backend.test/api/landing/',
     },
   },
   future: {

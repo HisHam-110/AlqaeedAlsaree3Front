@@ -1,14 +1,11 @@
 import type { ContactUsSchema } from '~/schemas/contactFormSchema'
+import type { ApiEnvelope } from '~/types/landing'
 
-export async function sendContactForm(formData: ContactUsSchema) {
-  const { data, error, loading, refresh } = await useApi('/contact', {
+export async function sendContact(formData: ContactUsSchema): Promise<ApiEnvelope<null>> {
+  const { $api } = useNuxtApp()
+
+  return await $api<ApiEnvelope<null>>('contact', {
     method: 'POST',
-    body: formData,
+    body: { ...formData, phone: formData.phone || undefined },
   })
-
-  if (error.value) {
-    throw useSanctumError(error.value)
-  }
-
-  return { data, loading, refresh } as const
 }

@@ -1,38 +1,21 @@
-<script setup>
-import { ref, onMounted } from 'vue'
-import { fetchStatistics } from '@/services/api/statistics'
+<script setup lang="ts">
+import type { Statistic } from '~/types/landing'
 import CounterAnimation from '@/components/CounterAnimation.vue'
 import CountBoxSkelton from '@/components/Skeltons/CountBoxSkelton.vue'
 
-const stats = ref([])
-const loading = ref(true)
-const error = ref(false)
-
-onMounted(async () => {
-  try {
-    const { data } = await fetchStatistics()
-    stats.value = data.value?.data ?? []
-  }
-  catch (error) {
-    error.value = true
-    console.error('Failed to fetch statistics:', error)
-  }
-  finally {
-    loading.value = false
-  }
-})
+defineProps<{
+  statistics: Statistic[]
+  loading?: boolean
+}>()
 </script>
 
 <template>
   <section
+    v-if="loading || statistics.length"
     id="state"
     class="py-16"
   >
-    <LoadingError v-if="error" />
-    <div
-      v-else
-      class="container"
-    >
+    <div class="container">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
         <template v-if="loading">
           <CountBoxSkelton
@@ -43,16 +26,16 @@ onMounted(async () => {
 
         <template v-else>
           <div
-            v-for="(stat, index) in stats"
-            :key="index"
+            v-for="(stat, index) in statistics"
+            :key="stat.key"
             class="flex flex-col items-center gap-4"
-            :class="{ 'lg:border-e': index !== stats.length - 1 }"
+            :class="{ 'lg:border-e': index !== statistics.length - 1 }"
             data-aos="fade-up"
             data-aos-delay="100"
           >
             <NuxtImg
-              :src="stat.icon"
-              alt="Icon for state"
+              :src="stat.icon || '/icons/success.svg'"
+              alt=""
               class="text-primary size-[41px]"
             />
             <CounterAnimation

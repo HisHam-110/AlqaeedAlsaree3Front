@@ -4,6 +4,21 @@ import logo from '@/assets/images/logo.svg'
 const { t } = useI18n()
 const { author } = useAppConfig()
 const { $settings } = useNuxtApp()
+
+// Only the networks an administrator filled in are shown.
+const socialLinks = computed(() => {
+  const social = $settings.social
+  const whatsapp = social.whatsapp?.replace(/\D/g, '')
+
+  return [
+    { name: 'X', icon: 'ri:twitter-x-fill', url: social.x },
+    { name: 'Instagram', icon: 'mdi:instagram', url: social.instagram },
+    { name: 'Facebook', icon: 'ri:facebook-fill', url: social.facebook },
+    { name: 'TikTok', icon: 'ri:tiktok-fill', url: social.tiktok },
+    { name: 'Snapchat', icon: 'mdi:snapchat', url: social.snapchat },
+    { name: 'WhatsApp', icon: 'mdi:whatsapp', url: whatsapp ? `https://api.whatsapp.com/send?phone=${whatsapp}` : null },
+  ].filter((link): link is { name: string, icon: string, url: string } => Boolean(link.url))
+})
 </script>
 
 <template>
@@ -40,7 +55,7 @@ const { $settings } = useNuxtApp()
         <div class="grid grid-cols-1 md:grid-cols-3 place-content-between gap-4">
           <div class="flex md:justify-start justify-center">
             <img
-              :src="$settings.footer_logo as string ?? logo"
+              :src="$settings.logo_dark || $settings.logo || logo"
               alt="Alqaeed Alsarei Logo"
               width="44"
               height="44"
@@ -67,44 +82,16 @@ const { $settings } = useNuxtApp()
           </div>
 
           <div class="flex justify-center md:justify-end items-center gap-2 md:gap-4">
-            <!-- twitter -->
             <NuxtLink
-              :to="$settings.x_link??''"
+              v-for="link in socialLinks"
+              :key="link.name"
+              :to="link.url"
+              :aria-label="link.name"
               external
               target="_blank"
               class="text-white flex justify-center items-center size-10 border rounded-full p-2 hover:bg-white/10 transition-colors duration-300"
             ><Icon
-              name="mdi:twitter"
-              size="20"
-            /></NuxtLink>
-            <!-- instagram -->
-            <NuxtLink
-              :to="$settings.insta_link??''"
-              external
-              target="_blank"
-              class="text-white flex justify-center items-center size-10 border rounded-full p-2 hover:bg-white/10 transition-colors duration-300"
-            ><Icon
-              name="mdi:instagram"
-              size="20"
-            /></NuxtLink>
-            <!-- facebook -->
-            <NuxtLink
-              :to="$settings.facebook_link??''"
-              external
-              target="_blank"
-              class="text-white flex justify-center items-center size-10 border rounded-full p-2 hover:bg-white/10 transition-colors duration-300"
-            ><Icon
-              name="ri:facebook-fill"
-              size="20"
-            /></NuxtLink>
-            <!-- whatsapp -->
-            <NuxtLink
-              :to="`https://api.whatsapp.com/send?phone=${$settings.whatsapp_number??''}`"
-              external
-              target="_blank"
-              class="text-white flex justify-center items-center size-10 border rounded-full p-2 hover:bg-white/10 transition-colors duration-300"
-            ><Icon
-              name="mdi:whatsapp"
+              :name="link.icon"
               size="20"
             /></NuxtLink>
           </div>

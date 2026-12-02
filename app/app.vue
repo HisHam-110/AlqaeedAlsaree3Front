@@ -5,31 +5,35 @@ import { useSeoMeta, useHead, useLocaleHead, useI18n } from '#imports'
 const { t } = useI18n()
 const head = useLocaleHead()
 
-// Convert translated texts to computed to avoid errors
-const title = computed(() => t('meta.title'))
-const description = computed(() => t('meta.description'))
-const metaDescription = computed(() => t('meta.metaDescription'))
+const { $settings } = useNuxtApp()
+
+// The administrator's texts come first, the bundled translations otherwise.
+const title = computed(() => $settings.seo.title || t('meta.title'))
+const description = computed(() => $settings.seo.description || t('meta.description'))
+const metaDescription = computed(() => $settings.seo.description || t('meta.metaDescription'))
 
 // Define SEO data
 useSeoMeta({
-  ogImage: '/images/og.png',
-  twitterImage: '/images/og.png',
+  ogImage: () => $settings.seo.og_image || '/images/og.png',
+  twitterImage: () => $settings.seo.og_image || '/images/og.png',
   twitterCard: 'summary',
   themeColor: '#15405b',
   author: 'Tharad Tech',
 })
 
 // Setup links and icons
-useHead({
-  link: [
-    { rel: 'icon', type: 'image/png', href: '/favicon-96x96.png', sizes: '96x96' },
-    { rel: 'icon', type: 'image/png', href: '/favicon-192x192.png', sizes: '192x192' },
-    { rel: 'icon', type: 'image/png', href: '/favicon-180x180.png', sizes: '180x180' },
-    { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-    { rel: 'shortcut icon', href: '/favicon.ico' },
-    { rel: 'icon', type: 'image/png', href: '/favicon-512x512.png', sizes: '512x512' },
-  ],
-})
+useHead(() => ({
+  link: $settings.favicon
+    ? [{ rel: 'icon', href: $settings.favicon }]
+    : [
+        { rel: 'icon', type: 'image/png', href: '/favicon-96x96.png', sizes: '96x96' },
+        { rel: 'icon', type: 'image/png', href: '/favicon-192x192.png', sizes: '192x192' },
+        { rel: 'icon', type: 'image/png', href: '/favicon-180x180.png', sizes: '180x180' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'shortcut icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/png', href: '/favicon-512x512.png', sizes: '512x512' },
+      ],
+}))
 </script>
 
 <template>

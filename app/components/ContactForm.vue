@@ -6,14 +6,14 @@ import {
   createContactUsSchema,
   type ContactUsSchema,
 } from '@/schemas/contactFormSchema'
-import { sendContactForm } from '@/services/api/contact'
+import { sendContact } from '@/services/api/contact'
 
 const { t } = useI18n()
 const { toast } = useToast()
 
 const formSchema = toTypedSchema(createContactUsSchema())
 
-const { handleSubmit, resetForm } = useForm<ContactUsSchema>({
+const { handleSubmit, resetForm, setErrors } = useForm<ContactUsSchema>({
   validationSchema: formSchema,
 })
 
@@ -25,7 +25,7 @@ const onSubmit = handleSubmit(async (values) => {
   isSubmitting.value = true
 
   try {
-    await sendContactForm(values)
+    await sendContact(values)
 
     toast({
       title: t('forms.contact.success_title'),
@@ -37,9 +37,12 @@ const onSubmit = handleSubmit(async (values) => {
     resetForm()
   }
   catch (error) {
+    const { errors, message } = useSanctumError(error)
+    setErrors(errors)
+
     toast({
       title: t('forms.contact.error_title'),
-      description: (error as Error).message ?? t('forms.contact.error_message'),
+      description: message || t('forms.contact.error_message'),
       variant: 'destructive',
     })
   }
@@ -92,6 +95,26 @@ const onSubmit = handleSubmit(async (values) => {
               type="email"
               class="py-7 ps-10 text-lg placeholder:text-muted-foreground/75 border-border focus-visible:ring-border"
               :placeholder="t('forms.contact.email')"
+              v-bind="componentField"
+              :disabled="isSubmitting"
+            />
+          </div>
+        </template>
+      </AppFormField>
+      <!-- phone -->
+      <AppFormField name="phone">
+        <template #default="{ componentField }">
+          <div class="relative">
+            <span class="absolute start-3 top-[55%] -translate-y-1/2 text-muted-foreground">
+              <Icon
+                name="mdi:phone-outline"
+                class="w-6 h-6 text-gray-400"
+              />
+            </span>
+            <Input
+              type="tel"
+              class="py-7 ps-10 text-lg placeholder:text-muted-foreground/75 border-border focus-visible:ring-border"
+              :placeholder="t('forms.contact.phone')"
               v-bind="componentField"
               :disabled="isSubmitting"
             />

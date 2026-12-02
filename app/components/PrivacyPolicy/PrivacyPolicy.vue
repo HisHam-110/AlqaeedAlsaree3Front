@@ -36,7 +36,7 @@ defineProps<{
         </h3>
       </div>
       <div class="container mt-10 text-muted-foreground text-lg">
-         <div v-html="description" />
+        <div v-html="description" />
       </div>
     </div>
   </section>

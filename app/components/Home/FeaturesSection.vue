@@ -1,28 +1,13 @@
-<script setup>
-import { fetchFeatures } from '@/services/api/features'
+<script setup lang="ts">
+import type { Service } from '~/types/landing'
 import FeaturesSkeleton from '@/components/Skeltons/FeaturesSkelton.vue'
 
-const { t, locale } = useI18n()
-const { $settings } = useNuxtApp()
+defineProps<{
+  services: Service[]
+  loading?: boolean
+}>()
 
-const features = ref([])
-const loading = ref(false)
-const error = ref(false)
-
-onMounted(async () => {
-  try {
-    loading.value = true
-    const { data } = await fetchFeatures()
-    features.value = data.value?.data ?? []
-  }
-  catch (error) {
-    error.value = true
-    console.error('Failed to fetch features:', error)
-  }
-  finally {
-    loading.value = false
-  }
-})
+const { t } = useI18n()
 </script>
 
 <template>
@@ -31,9 +16,8 @@ onMounted(async () => {
     class="py-10"
   >
     <FeaturesSkeleton v-if="loading" />
-    <LoadingError v-else-if="error" />
     <div
-      v-else
+      v-else-if="services.length"
       class="container"
     >
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 justify-between">
@@ -41,7 +25,7 @@ onMounted(async () => {
         <div class="hidden lg:col-span-3 lg:flex justify-center">
           <NuxtImg
             data-aos="fade-up"
-            :src="locale === 'ar' ? $settings.Survice_image : $settings.Service_image"
+            src="/images/screens/contact.png"
             alt="App preview"
             height="464"
             width="522"
@@ -56,20 +40,23 @@ onMounted(async () => {
           </h2>
           <div class="flex flex-col gap-5">
             <div
-              v-for="(feature, index) in features"
-              :key="`feature-${index}`"
+              v-for="service in services"
+              :key="service.id"
               class="flex items-center md:justify-start justify-center gap-3"
               data-aos="fade-up"
               data-aos-delay="100"
             >
               <NuxtImg
-                src="/icons/success.svg"
-                alt="feature icon"
-                format="webp"
+                :src="service.icon || '/icons/success.svg'"
+                alt=""
+                class="size-7 shrink-0"
               />
               <div>
                 <p class="text-[24px]">
-                  {{ feature.title }}
+                  {{ service.title }}
+                </p>
+                <p class="text-muted-foreground">
+                  {{ service.description }}
                 </p>
               </div>
             </div>
@@ -79,5 +66,3 @@ onMounted(async () => {
     </div>
   </section>
 </template>
-
-<style scoped></style>
