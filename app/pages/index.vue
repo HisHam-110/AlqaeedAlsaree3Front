@@ -7,10 +7,12 @@ useHead(() => ({
   title: t('meta.title'),
 }))
 
+// The key carries the language: the page is rebuilt when the language changes
+// (the route changes), and a shared key would hand back the other language's
+// cached answer.
 const { data: home, status, error } = await useAsyncData(
-  'landing-home',
+  `landing-home-${locale.value}`,
   fetchHome,
-  { watch: [locale] },
 )
 
 const loading = computed(() => status.value === 'pending' && !home.value)

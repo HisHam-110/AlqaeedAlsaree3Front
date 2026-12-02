@@ -4,9 +4,8 @@ import { fetchPage } from '~/services'
 const { t, locale } = useI18n()
 
 const { data: page, error } = await useAsyncData(
-  'landing-page-privacy-policy',
+  `landing-page-privacy-policy-${locale.value}`,
   () => fetchPage('privacy-policy'),
-  { watch: [locale] },
 )
 
 useHead(() => ({

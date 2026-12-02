@@ -4,9 +4,8 @@ import { fetchPage } from '~/services'
 const { t, locale } = useI18n()
 
 const { data: page, error } = await useAsyncData(
-  'landing-page-terms-and-conditions',
+  `landing-page-terms-and-conditions-${locale.value}`,
   () => fetchPage('terms-and-conditions'),
-  { watch: [locale] },
 )
 
 useHead(() => ({
