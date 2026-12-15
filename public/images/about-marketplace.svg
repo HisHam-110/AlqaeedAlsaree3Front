@@ -1,0 +1,76 @@
+<svg viewBox="0 0 460 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="aboutBlob" x1="40" y1="30" x2="420" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6F4EF" />
+      <stop offset="100%" stop-color="#D1ECE2" />
+    </linearGradient>
+    <linearGradient id="aboutEmerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05A66E" />
+      <stop offset="100%" stop-color="#03734B" />
+    </linearGradient>
+    <linearGradient id="aboutAmber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFA726" />
+      <stop offset="100%" stop-color="#FF9000" />
+    </linearGradient>
+  </defs>
+
+  <!-- Organic backdrop -->
+  <path d="M72 108C104 48 184 28 262 40C340 52 408 106 416 184C424 262 372 328 294 342C216 356 122 332 76 274C30 216 40 168 72 108Z" fill="url(#aboutBlob)" />
+
+  <!-- Subtle accents -->
+  <circle cx="72" cy="116" r="7" fill="#04905F" fill-opacity="0.25" />
+  <circle cx="388" cy="108" r="9" fill="#FF9000" fill-opacity="0.3" />
+  <circle cx="378" cy="286" r="6" fill="#04905F" fill-opacity="0.28" />
+
+  <!-- Central Marketplace Card -->
+  <rect x="108" y="68" width="244" height="236" rx="24" fill="white" />
+  <rect x="122" y="82" width="216" height="58" rx="14" fill="url(#aboutEmerald)" />
+
+  <!-- Shield Verified Badge in header -->
+  <circle cx="152" cy="111" r="18" fill="white" fill-opacity="0.2" />
+  <path d="M152 99L162 103V111C162 117.5 157.7 123 152 125C146.3 123 142 117.5 142 111V103L152 99Z" fill="white" />
+  <path d="M148 111L151 114L157 108" stroke="#04905F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Header bars -->
+  <rect x="182" y="101" width="110" height="8" rx="4" fill="white" />
+  <rect x="182" y="115" width="74" height="6" rx="3" fill="white" fill-opacity="0.7" />
+
+  <!-- 3 Category Tiles inside card -->
+  <rect x="124" y="154" width="64" height="58" rx="12" fill="#F2FBF7" stroke="#BCE5D4" stroke-width="1.5" />
+  <circle cx="156" cy="176" r="12" fill="#04905F" fill-opacity="0.15" />
+  <rect x="138" y="196" width="36" height="6" rx="3" fill="#04905F" />
+
+  <rect x="198" y="154" width="64" height="58" rx="12" fill="#FFF8EE" stroke="#FFD8A8" stroke-width="1.5" />
+  <circle cx="230" cy="176" r="12" fill="#FF9000" fill-opacity="0.2" />
+  <rect x="212" y="196" width="36" height="6" rx="3" fill="#FF9000" />
+
+  <rect x="272" y="154" width="64" height="58" rx="12" fill="#F2FBF7" stroke="#BCE5D4" stroke-width="1.5" />
+  <circle cx="304" cy="176" r="12" fill="#04905F" fill-opacity="0.15" />
+  <rect x="286" y="196" width="36" height="6" rx="3" fill="#04905F" />
+
+  <!-- Rating & Order Progress Bar -->
+  <rect x="124" y="226" width="212" height="62" rx="14" fill="#F8FAFC" />
+  <circle cx="150" cy="257" r="16" fill="url(#aboutAmber)" />
+  <path d="M150 248L152.7 253.5L158.8 254.4L154.4 258.7L155.4 264.7L150 261.9L144.6 264.7L145.6 258.7L141.2 254.4L147.3 253.5L150 248Z" fill="white" />
+  <rect x="178" y="245" width="94" height="8" rx="4" fill="#0F2920" />
+  <rect x="178" y="261" width="136" height="8" rx="4" fill="#E2E8F0" />
+  <rect x="178" y="261" width="108" height="8" rx="4" fill="#04905F" />
+
+  <!-- Floating Fast Delivery Card (Bottom Right) -->
+  <g transform="translate(296, 248)">
+    <rect width="112" height="72" rx="18" fill="url(#aboutEmerald)" />
+    <rect x="18" y="22" width="44" height="26" rx="5" fill="white" />
+    <path d="M62 29H77L86 38V48H62V29Z" fill="#FF9000" />
+    <circle cx="32" cy="51" r="6" fill="#024D32" stroke="white" stroke-width="2" />
+    <circle cx="74" cy="51" r="6" fill="#024D32" stroke="white" stroke-width="2" />
+  </g>
+
+  <!-- Floating 5-Star Seller Badge (Top Left) -->
+  <g transform="translate(46, 178)">
+    <rect width="98" height="58" rx="16" fill="white" />
+    <circle cx="26" cy="29" r="13" fill="#E6F4EF" />
+    <path d="M21 29L24.5 32.5L32 25" stroke="#04905F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="46" y="20" width="38" height="6" rx="3" fill="#04905F" />
+    <rect x="46" y="32" width="28" height="6" rx="3" fill="#FF9000" />
+  </g>
+</svg>

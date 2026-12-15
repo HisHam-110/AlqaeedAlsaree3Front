@@ -1,12 +1,26 @@
 <script setup lang="ts">
 import { fetchPage } from '~/services'
 
-const { t, locale } = useI18n()
+const { t, tm, rt, locale } = useI18n()
 
-const { data: page, error } = await useAsyncData(
+const { data: page } = await useAsyncData(
   `landing-page-terms-and-conditions-${locale.value}`,
-  () => fetchPage('terms-and-conditions'),
+  async () => {
+    try {
+      return await fetchPage('terms-and-conditions')
+    }
+    catch {
+      return null
+    }
+  },
 )
+
+const fallbackSections = computed(() => {
+  const raw = tm('privacy.terms_sections') as Array<{ title: unknown, description: unknown }>
+  return Array.isArray(raw)
+    ? raw.map(item => ({ title: rt(item.title as string), description: rt(item.description as string) }))
+    : []
+})
 
 useHead(() => ({
   title: t('privacy.terms_conditions'),
@@ -15,12 +29,12 @@ useHead(() => ({
 
 <template>
   <main>
-    <LoadingError v-if="error" />
     <PrivacyPolicy
-      v-else
       :title="t('privacy.terms_conditions')"
       :content="t('privacy.terms_conditions_title')"
       :description="page?.content ?? ''"
+      :sections="fallbackSections"
+      kind="terms"
     />
   </main>
 </template>

@@ -1,0 +1,34 @@
+<svg viewBox="0 0 320 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="160" cy="115" r="95" fill="white" fill-opacity="0.08" />
+  <circle cx="160" cy="115" r="72" fill="white" fill-opacity="0.08" />
+
+  <rect x="92" y="28" width="136" height="174" rx="22" fill="white" />
+  <rect x="102" y="42" width="116" height="146" rx="14" fill="#F1F8F5" />
+
+  <rect x="102" y="42" width="116" height="32" rx="10" fill="#04905F" />
+  <circle cx="122" cy="58" r="8" fill="white" fill-opacity="0.25" />
+  <rect x="136" y="53" width="54" height="5" rx="2.5" fill="white" />
+  <rect x="136" y="61" width="36" height="4" rx="2" fill="white" fill-opacity="0.7" />
+
+  <rect x="112" y="86" width="76" height="28" rx="10" fill="white" />
+  <rect x="120" y="94" width="52" height="4" rx="2" fill="#04905F" />
+  <rect x="120" y="102" width="38" height="4" rx="2" fill="#94A3B8" />
+
+  <rect x="132" y="122" width="76" height="28" rx="10" fill="#04905F" />
+  <rect x="142" y="130" width="52" height="4" rx="2" fill="white" />
+  <rect x="156" y="138" width="38" height="4" rx="2" fill="white" fill-opacity="0.75" />
+
+  <rect x="112" y="160" width="96" height="18" rx="9" fill="white" />
+  <circle cx="197" cy="169" r="6" fill="#FF9000" />
+
+  <g transform="translate(28, 62)">
+    <rect width="48" height="48" rx="14" fill="#FF9000" />
+    <path d="M13 17H35V31H13V17Z" stroke="white" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M13 17L24 25L35 17" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <g transform="translate(242, 120)">
+    <rect width="48" height="48" rx="14" fill="white" />
+    <path d="M18 15C18 15 20.5 15 21.5 17.5C22.5 20 20.5 21 20.5 21C20.5 21 21.5 23.5 23.5 25.5C25.5 27.5 28 28.5 28 28.5C28 28.5 29 26.5 31.5 27.5C34 28.5 34 31 34 31C34 32.5 32.5 34 30.5 34C24.5 34 15 24.5 15 18.5C15 16.5 16.5 15 18 15Z" fill="#04905F" />
+  </g>
+</svg>

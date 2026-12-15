@@ -41,8 +41,12 @@ export default defineNuxtConfig({
     provider: 'google',
     families: [
       {
-        name: 'Cairo',
-        weights: ['400', '500', '700'],
+        name: 'IBM Plex Sans Arabic',
+        weights: ['400', '500', '600', '700'],
+      },
+      {
+        name: 'Changa',
+        weights: ['700', '800'],
       },
     ],
   },

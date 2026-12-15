@@ -46,9 +46,8 @@ watch(
           <img
             :src="$settings.logo || logo"
             alt="AlQaeed Logo"
-            width="44"
             height="44"
-            class="hidden sm:block"
+            class="hidden sm:block h-11 w-auto"
           >
           <img
             :src="$settings.logo || mobileLogo"
@@ -90,8 +89,8 @@ watch(
                       <img
                         :src="$settings.logo || logo"
                         alt="AlQaeed Logo"
-                        width="40"
                         height="40"
+                        class="h-10 w-auto"
                       >
                     </NuxtLinkLocale>
                   </SheetTitle>

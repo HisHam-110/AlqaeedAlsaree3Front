@@ -62,7 +62,9 @@ export default {
         },
       },
       fontFamily: {
-        cairo: ['Cairo', ...defaultTheme.fontFamily.sans],
+        sans: ['"IBM Plex Sans Arabic"', ...defaultTheme.fontFamily.sans],
+        cairo: ['"IBM Plex Sans Arabic"', ...defaultTheme.fontFamily.sans],
+        brand: ['Changa', '"IBM Plex Sans Arabic"', ...defaultTheme.fontFamily.sans],
       },
     },
   },
