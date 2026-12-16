@@ -89,8 +89,8 @@ onMounted(() => {
       <!-- Live Changing App Screens Inside the Giant Smartphone -->
       <div
         dir="ltr"
-        class="absolute left-[48.2%] top-[45.7%] w-[21.0%] h-[42.2%] overflow-hidden rounded-[12px] sm:rounded-[16px] bg-white shadow-inner"
-        style="transform: perspective(800px) rotateY(-6deg) rotateZ(-0.8deg);"
+        class="absolute left-[48.35%] top-[45.7%] w-[20.65%] h-[42.1%] overflow-hidden rounded-[14px] sm:rounded-[18px] bg-white shadow-inner"
+        style="transform: perspective(700px) rotateY(-10deg) rotateZ(-0.4deg);"
       >
         <Transition
           mode="out-in"
@@ -101,9 +101,21 @@ onMounted(() => {
           leave-from-class="opacity-100 translate-y-0"
           leave-to-class="opacity-0 -translate-y-2"
         >
-          <div
+          <img
+            v-if="activeScreen === 'home' || activeScreen === 'seller' || activeScreen === 'driver'"
             :key="activeScreen"
-            class="origin-top-left w-[244px] h-[515px] sm:h-[580px] scale-[0.292] sm:scale-[0.378] [&>div]:!w-full [&>div]:!h-full [&>div]:!p-0 [&>div]:!rounded-none [&>div]:!shadow-none [&>div]:!ring-0 [&>div]:!bg-white"
+            :src="activeScreen === 'home'
+              ? '/images/screens/app-home.png'
+              : activeScreen === 'seller'
+                ? '/images/screens/app-seller.png'
+                : '/images/screens/driver-screen.png'"
+            :alt="activeScreen"
+            class="w-full h-full object-cover object-top"
+          >
+          <div
+            v-else
+            :key="`coded-${activeScreen}`"
+            class="origin-top-left w-[244px] h-[610px] scale-[0.288] sm:scale-[0.373] [&>div]:!w-full [&>div]:!h-full [&>div]:!p-0 [&>div]:!rounded-none [&>div]:!shadow-none [&>div]:!ring-0 [&>div]:!bg-white"
           >
             <AppPhoneMockup :screen="activeScreen" />
           </div>
