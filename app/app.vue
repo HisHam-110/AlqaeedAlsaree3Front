@@ -14,10 +14,10 @@ const metaDescription = computed(() => $settings.seo.description || t('meta.meta
 
 // Define SEO data
 useSeoMeta({
-  ogImage: () => $settings.seo.og_image || '/images/og.png',
-  twitterImage: () => $settings.seo.og_image || '/images/og.png',
-  twitterCard: 'summary',
-  themeColor: '#15405b',
+  ogImage: () => $settings.seo.og_image || '/images/og.png?v=2',
+  twitterImage: () => $settings.seo.og_image || '/images/og.png?v=2',
+  twitterCard: 'summary_large_image',
+  themeColor: '#04905F',
   author: 'Tharad Tech',
 })
 
