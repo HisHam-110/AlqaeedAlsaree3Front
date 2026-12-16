@@ -192,7 +192,20 @@ const activeSlide = computed(() => slides.value[activeIndex.value] ?? slides.val
           class="scale-[0.80] sm:scale-95 md:scale-100 rounded-[2.8rem] transition-all duration-500"
           :class="idx === activeIndex ? 'ring-4 ring-secondary/80 drop-shadow-[0_25px_45px_rgba(0,0,0,0.45)]' : 'opacity-85'"
         >
-          <AppPhoneMockup :screen="slide.key" />
+          <img
+            v-if="slide.key === 'seller' || slide.key === 'driver' || slide.key === 'home'"
+            :src="slide.key === 'seller'
+              ? '/images/screens/seller-phone.png'
+              : slide.key === 'driver'
+                ? '/images/screens/driver-phone.png'
+                : '/images/screens/home-phone.png'"
+            :alt="slide.title"
+            class="w-[244px] sm:w-[264px] h-auto"
+          >
+          <AppPhoneMockup
+            v-else
+            :screen="slide.key"
+          />
         </div>
       </button>
 
