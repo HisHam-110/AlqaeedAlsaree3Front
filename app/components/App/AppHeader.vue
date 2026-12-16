@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { useI18n, useSectionVisibility } from '#imports'
-import logo from '@/assets/images/logo.svg'
-import mobileLogo from '@/assets/images/mobile-logo.svg'
 import { useNuxtApp } from '#app'
 
 const { t, locale } = useI18n()
@@ -44,17 +42,10 @@ watch(
           class="flex items-center focus-visible:outline-none"
         >
           <img
-            :src="$settings.logo || logo"
+            :src="$settings.logo || '/images/logo.png'"
             alt="AlQaeed Logo"
-            height="44"
-            class="hidden sm:block h-11 w-auto"
-          >
-          <img
-            :src="$settings.logo || mobileLogo"
-            alt="AlQaeed Logo"
-            width="44"
-            height="44"
-            class="sm:hidden"
+            height="48"
+            class="h-11 sm:h-12 w-auto"
           >
         </NuxtLinkLocale>
         <!--  Mobile Menu  -->
@@ -87,10 +78,10 @@ watch(
                       class="flex items-center focus-visible:outline-none"
                     >
                       <img
-                        :src="$settings.logo || logo"
+                        :src="$settings.logo || '/images/logo.png'"
                         alt="AlQaeed Logo"
-                        height="40"
-                        class="h-10 w-auto"
+                        height="44"
+                        class="h-11 w-auto"
                       >
                     </NuxtLinkLocale>
                   </SheetTitle>

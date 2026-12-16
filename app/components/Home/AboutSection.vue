@@ -53,26 +53,22 @@ const isAr = computed(() => locale.value === 'ar')
               class="absolute -bottom-4 inset-x-10 h-32 rounded-full bg-secondary/15 blur-3xl -z-10 animate-ambient-reverse"
             />
 
-            <!-- Main App Details Phone Mockup -->
+            <!-- Main Official Figma Driver Phone Mockup -->
             <div class="relative z-10 scale-90 sm:scale-95 md:scale-100 animate-float">
-              <AppPhoneMockup screen="details" />
+              <img
+                src="/images/screens/driver-phone.png"
+                alt="شاشة السائق وتلقي الطلبات"
+                class="w-[260px] sm:w-[285px] h-auto drop-shadow-2xl"
+              >
             </div>
 
-            <!-- Floating Livestock Category Card (Top Start) -->
-            <div class="hidden sm:flex items-center gap-2.5 absolute top-8 start-0 md:-start-2 z-20 rounded-2xl bg-white p-2.5 shadow-xl border border-border/80">
+            <!-- Floating Official Figma Order Card (Top Start) -->
+            <div class="hidden sm:block absolute top-6 start-0 md:-start-4 z-20 rounded-2xl bg-white p-1.5 shadow-2xl border border-border/80 w-[210px]">
               <img
-                src="/images/mockups/livestock.jpg"
-                alt="المواشي"
-                class="size-12 rounded-xl object-cover"
+                src="/images/screens/order-card.png"
+                alt="بطاقة طلب جديد"
+                class="w-full h-auto rounded-xl"
               >
-              <div class="text-start pe-2">
-                <p class="text-xs font-bold text-foreground">
-                  {{ isAr ? 'قسم المواشي' : 'Livestock' }}
-                </p>
-                <p class="text-[11px] font-semibold text-primary">
-                  {{ isAr ? 'توصيل آمن ومضمون' : 'Safe Delivery' }}
-                </p>
-              </div>
             </div>
 
             <!-- Floating Furniture Card (Bottom End) -->

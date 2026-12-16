@@ -5,7 +5,7 @@ const props = withDefaults(defineProps<{
   screens?: AppScreenType[]
   intervalMs?: number
 }>(), {
-  screens: () => ['filter', 'search', 'details', 'favorites', 'home'],
+  screens: () => ['driver', 'filter', 'search', 'details', 'favorites', 'home'],
   intervalMs: 3000,
 })
 

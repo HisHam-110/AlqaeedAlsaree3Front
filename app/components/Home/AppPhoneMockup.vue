@@ -17,7 +17,7 @@ import {
   ShieldCheck,
 } from 'lucide-vue-next'
 
-export type AppScreenType = 'home' | 'details' | 'search' | 'filter' | 'favorites'
+export type AppScreenType = 'driver' | 'home' | 'details' | 'search' | 'filter' | 'favorites'
 
 defineProps<{
   screen: AppScreenType
@@ -38,6 +38,7 @@ defineProps<{
     <div class="relative flex h-full w-full flex-col overflow-hidden rounded-[2.1rem] bg-slate-50 text-zinc-900">
       <!-- Status Bar + Dynamic Island -->
       <div
+        v-if="screen !== 'driver'"
         class="relative z-20 flex items-center justify-between px-5 pt-2.5 pb-1 text-[10px] font-bold"
         :class="screen === 'details' ? 'bg-zinc-900/40 text-white backdrop-blur-sm' : 'bg-[#04905F] text-white'"
       >
@@ -52,8 +53,19 @@ defineProps<{
         </div>
       </div>
 
+      <!-- SCREEN 0: OFFICIAL FIGMA DRIVER SCREEN -->
+      <template v-if="screen === 'driver'">
+        <div class="flex-1 overflow-hidden bg-white">
+          <img
+            src="/images/screens/driver-screen.png"
+            alt="تطبيق السائق - تلقي الطلبات"
+            class="w-full h-full object-cover object-top"
+          >
+        </div>
+      </template>
+
       <!-- SCREEN 1: HOME -->
-      <template v-if="screen === 'home'">
+      <template v-else-if="screen === 'home'">
         <div class="bg-[#04905F] px-3.5 pt-1.5 pb-4 rounded-b-2xl text-white">
           <div class="flex items-center justify-between mb-2.5">
             <div class="flex items-center gap-2">

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import logo from '@/assets/images/logo.svg'
-
 const { t, locale } = useI18n()
 const { author } = useAppConfig()
 const { $settings } = useNuxtApp()
@@ -57,12 +55,12 @@ const quickLinks = computed(() => [
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15 text-center md:text-start">
         <!-- Brand -->
         <div class="md:col-span-5 flex flex-col items-center md:items-start gap-4">
-          <div class="inline-flex items-center rounded-xl bg-white px-3.5 py-2 shadow-sm">
+          <div class="inline-flex items-center rounded-2xl bg-white px-4 py-2 shadow-sm">
             <img
-              :src="$settings.logo_dark || $settings.logo || logo"
+              :src="$settings.logo_dark || $settings.logo || '/images/logo.png'"
               alt="Alqaeed Alsarei Logo"
-              height="40"
-              class="h-10 w-auto"
+              height="48"
+              class="h-12 w-auto"
             >
           </div>
           <p class="text-white/80 text-sm sm:text-base leading-relaxed max-w-sm">

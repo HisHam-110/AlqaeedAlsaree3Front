@@ -28,6 +28,11 @@ export default {
     title: 'Exclusive Deals Up to 70% Off Inside the App',
     subtitle: 'Explore the interactive app screens from Home and Product Details to Search, Filter, and Favorites.',
     screens: {
+      driver: {
+        badge: 'Driver App',
+        title: 'Receive & Deliver Orders Effortlessly',
+        description: 'Toggle order availability, view pickup & delivery locations, and accept orders in one tap.',
+      },
       home: {
         badge: 'Home',
         title: 'Clean Home Screen & Exclusive Offers',

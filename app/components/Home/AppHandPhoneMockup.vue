@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import type { AppScreenType } from './AppPhoneMockup.vue'
-import mobileLogo from '@/assets/images/mobile-logo.svg'
 
 const { locale } = useI18n()
 const isAr = computed(() => locale.value === 'ar')
 
-const screens: AppScreenType[] = ['home', 'details', 'search', 'filter', 'favorites']
+const screens: AppScreenType[] = ['driver', 'home', 'details', 'search', 'filter', 'favorites']
 const activeIndex = ref(0)
 const isPaused = ref(false)
 
@@ -39,11 +38,13 @@ onMounted(() => {
 
       <!-- Top-right brand mark -->
       <div class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 flex items-center gap-2">
-        <img
-          :src="mobileLogo"
-          alt="القائد السريع"
-          class="size-8 sm:size-9 rounded-lg shadow"
-        >
+        <div class="rounded-xl bg-white/95 p-1 shadow">
+          <img
+            src="/images/logo.png"
+            alt="القائد السريع"
+            class="h-8 sm:h-9 w-auto"
+          >
+        </div>
         <div class="text-white text-right leading-tight">
           <p class="text-xs sm:text-sm font-bold">
             {{ isAr ? 'القائد السريع' : 'Quick Commander' }}

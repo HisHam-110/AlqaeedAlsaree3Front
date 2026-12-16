@@ -14,8 +14,8 @@ const metaDescription = computed(() => $settings.seo.description || t('meta.meta
 
 // Define SEO data
 useSeoMeta({
-  ogImage: () => $settings.seo.og_image || '/images/og.png?v=2',
-  twitterImage: () => $settings.seo.og_image || '/images/og.png?v=2',
+  ogImage: () => $settings.seo.og_image || '/images/og.png?v=3',
+  twitterImage: () => $settings.seo.og_image || '/images/og.png?v=3',
   twitterCard: 'summary_large_image',
   themeColor: '#04905F',
   author: 'Tharad Tech',
@@ -26,12 +26,11 @@ useHead(() => ({
   link: $settings.favicon
     ? [{ rel: 'icon', href: $settings.favicon }]
     : [
-        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=2' },
-        { rel: 'shortcut icon', href: '/favicon.ico?v=2' },
-        { rel: 'icon', type: 'image/png', href: '/favicon-96x96.png?v=2', sizes: '96x96' },
-        { rel: 'icon', type: 'image/png', href: '/favicon-192x192.png?v=2', sizes: '192x192' },
-        { rel: 'apple-touch-icon', href: '/favicon-180x180.png?v=2', sizes: '180x180' },
-        { rel: 'icon', type: 'image/png', href: '/favicon-512x512.png?v=2', sizes: '512x512' },
+        { rel: 'icon', type: 'image/png', href: '/favicon-96x96.png?v=3', sizes: '96x96' },
+        { rel: 'icon', type: 'image/png', href: '/favicon-192x192.png?v=3', sizes: '192x192' },
+        { rel: 'apple-touch-icon', href: '/favicon-180x180.png?v=3', sizes: '180x180' },
+        { rel: 'shortcut icon', href: '/favicon.ico?v=3' },
+        { rel: 'icon', type: 'image/png', href: '/favicon-512x512.png?v=3', sizes: '512x512' },
       ],
 }))
 </script>
