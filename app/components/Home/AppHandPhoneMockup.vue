@@ -103,7 +103,7 @@ onMounted(() => {
         >
           <div
             :key="activeScreen"
-            class="origin-top-left w-[272px] scale-[0.262] sm:scale-[0.34] [&>div]:!w-[272px] [&>div]:!p-0 [&>div]:!rounded-none [&>div]:!shadow-none [&>div]:!ring-0 [&>div]:!bg-transparent"
+            class="origin-top-left w-[244px] h-[515px] sm:h-[580px] scale-[0.292] sm:scale-[0.378] [&>div]:!w-full [&>div]:!h-full [&>div]:!p-0 [&>div]:!rounded-none [&>div]:!shadow-none [&>div]:!ring-0 [&>div]:!bg-white"
           >
             <AppPhoneMockup :screen="activeScreen" />
           </div>

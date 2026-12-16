@@ -26,15 +26,15 @@ defineProps<{
 <template>
   <div
     dir="rtl"
-    class="relative mx-auto w-[272px] sm:w-[290px] aspect-[9/18.6] rounded-[2.6rem] bg-zinc-900 p-[9px] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] ring-1 ring-white/15 select-none text-right font-sans"
+    class="relative mx-auto w-[244px] sm:w-[264px] aspect-[9/19] rounded-[2.4rem] bg-zinc-900 p-[8px] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.4)] ring-1 ring-white/15 select-none text-right font-sans"
   >
     <!-- Side buttons (decorative) -->
-    <div class="absolute -start-[2px] top-24 h-8 w-[2px] rounded-s bg-zinc-700" />
-    <div class="absolute -start-[2px] top-36 h-12 w-[2px] rounded-s bg-zinc-700" />
-    <div class="absolute -end-[2px] top-28 h-14 w-[2px] rounded-e bg-zinc-700" />
+    <div class="absolute -start-[2px] top-20 h-7 w-[2px] rounded-s bg-zinc-700" />
+    <div class="absolute -start-[2px] top-32 h-10 w-[2px] rounded-s bg-zinc-700" />
+    <div class="absolute -end-[2px] top-24 h-12 w-[2px] rounded-e bg-zinc-700" />
 
     <!-- Screen Viewport -->
-    <div class="relative flex h-full w-full flex-col overflow-hidden rounded-[2.1rem] bg-slate-50 text-zinc-900">
+    <div class="relative flex h-full w-full flex-col overflow-hidden rounded-[1.95rem] bg-white text-zinc-900">
       <!-- Status Bar + Dynamic Island -->
       <div
         v-if="screen !== 'driver' && screen !== 'home' && screen !== 'seller'"
@@ -54,33 +54,33 @@ defineProps<{
 
       <!-- SCREEN 0A: OFFICIAL FIGMA SELLER SCREEN -->
       <template v-if="screen === 'seller'">
-        <div class="flex-1 overflow-hidden bg-white">
+        <div class="flex-1 flex items-center justify-center overflow-hidden bg-white">
           <img
             src="/images/screens/app-seller.png"
             alt="لوحة البائع والإحصائيات"
-            class="w-full h-full object-cover object-top"
+            class="w-full h-full object-contain"
           >
         </div>
       </template>
 
       <!-- SCREEN 0B: OFFICIAL FIGMA DRIVER SCREEN -->
       <template v-else-if="screen === 'driver'">
-        <div class="flex-1 overflow-hidden bg-white">
+        <div class="flex-1 flex items-center justify-center overflow-hidden bg-white">
           <img
             src="/images/screens/driver-screen.png"
             alt="تطبيق السائق - تلقي الطلبات"
-            class="w-full h-full object-cover object-top"
+            class="w-full h-full object-contain"
           >
         </div>
       </template>
 
       <!-- SCREEN 1: OFFICIAL FIGMA HOME SCREEN -->
       <template v-else-if="screen === 'home'">
-        <div class="flex-1 overflow-hidden bg-white">
+        <div class="flex-1 flex items-center justify-center overflow-hidden bg-white">
           <img
             src="/images/screens/app-home.png"
             alt="الشاشة الرئيسية - القائد المثالي"
-            class="w-full h-full object-cover object-top"
+            class="w-full h-full object-contain"
           >
         </div>
       </template>

@@ -58,7 +58,7 @@ const isAr = computed(() => locale.value === 'ar')
               <img
                 src="/images/screens/driver-phone.png"
                 alt="شاشة السائق وتلقي الطلبات"
-                class="w-[260px] sm:w-[285px] h-auto drop-shadow-2xl"
+                class="w-[235px] sm:w-[260px] h-auto drop-shadow-2xl"
               >
             </div>
 

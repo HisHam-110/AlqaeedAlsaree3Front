@@ -30,8 +30,8 @@ onMounted(() => {
     @mouseenter="isPaused = true"
     @mouseleave="isPaused = false"
   >
-    <div class="relative mx-auto w-[272px] sm:w-[290px] aspect-[9/18.6] rounded-[2.6rem] bg-zinc-900 p-[9px] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] ring-1 ring-white/15">
-      <div class="relative h-full w-full overflow-hidden rounded-[2.1rem] bg-slate-50">
+    <div class="relative mx-auto w-[244px] sm:w-[264px] aspect-[9/19] rounded-[2.4rem] bg-zinc-900 p-[8px] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.4)] ring-1 ring-white/15">
+      <div class="relative h-full w-full overflow-hidden rounded-[1.95rem] bg-white">
         <Transition
           mode="out-in"
           enter-active-class="transition-all duration-400 ease-out"
