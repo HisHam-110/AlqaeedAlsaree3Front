@@ -4,7 +4,7 @@ import type { AppScreenType } from './AppPhoneMockup.vue'
 const { locale } = useI18n()
 const isAr = computed(() => locale.value === 'ar')
 
-const screens: AppScreenType[] = ['driver', 'home', 'details', 'search', 'filter', 'favorites']
+const screens: AppScreenType[] = ['home', 'seller', 'driver', 'details', 'search', 'filter', 'favorites']
 const activeIndex = ref(0)
 const isPaused = ref(false)
 

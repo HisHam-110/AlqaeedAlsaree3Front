@@ -28,6 +28,11 @@ export default {
     title: 'Exclusive Deals Up to 70% Off Inside the App',
     subtitle: 'Explore the interactive app screens from Home and Product Details to Search, Filter, and Favorites.',
     screens: {
+      seller: {
+        badge: 'Seller Dashboard',
+        title: 'Live Sales & Earnings Analytics',
+        description: 'Track monthly earnings, total orders, growth charts, and latest incoming orders in one clear view.',
+      },
       driver: {
         badge: 'Driver App',
         title: 'Receive & Deliver Orders Effortlessly',

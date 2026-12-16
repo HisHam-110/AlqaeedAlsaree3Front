@@ -2,7 +2,7 @@
 import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-vue-next'
 
 interface AppScreenSlide {
-  key: 'driver' | 'home' | 'details' | 'search' | 'filter' | 'favorites'
+  key: 'seller' | 'driver' | 'home' | 'details' | 'search' | 'filter' | 'favorites'
   image: string
   badge: string
   title: string
@@ -13,6 +13,13 @@ const { t, locale } = useI18n()
 const isRtl = computed(() => locale.value === 'ar')
 
 const slides = computed<AppScreenSlide[]>(() => [
+  {
+    key: 'seller',
+    image: '/images/screens/app-seller.png',
+    badge: t('landing.promo.screens.seller.badge'),
+    title: t('landing.promo.screens.seller.title'),
+    description: t('landing.promo.screens.seller.description'),
+  },
   {
     key: 'driver',
     image: '/images/screens/driver-screen.png',

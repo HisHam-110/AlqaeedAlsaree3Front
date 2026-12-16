@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {
-  Bell,
   ChevronDown,
   ChevronLeft,
   Heart,
@@ -17,7 +16,7 @@ import {
   ShieldCheck,
 } from 'lucide-vue-next'
 
-export type AppScreenType = 'driver' | 'home' | 'details' | 'search' | 'filter' | 'favorites'
+export type AppScreenType = 'seller' | 'driver' | 'home' | 'details' | 'search' | 'filter' | 'favorites'
 
 defineProps<{
   screen: AppScreenType
@@ -38,7 +37,7 @@ defineProps<{
     <div class="relative flex h-full w-full flex-col overflow-hidden rounded-[2.1rem] bg-slate-50 text-zinc-900">
       <!-- Status Bar + Dynamic Island -->
       <div
-        v-if="screen !== 'driver'"
+        v-if="screen !== 'driver' && screen !== 'home' && screen !== 'seller'"
         class="relative z-20 flex items-center justify-between px-5 pt-2.5 pb-1 text-[10px] font-bold"
         :class="screen === 'details' ? 'bg-zinc-900/40 text-white backdrop-blur-sm' : 'bg-[#04905F] text-white'"
       >
@@ -53,8 +52,19 @@ defineProps<{
         </div>
       </div>
 
-      <!-- SCREEN 0: OFFICIAL FIGMA DRIVER SCREEN -->
-      <template v-if="screen === 'driver'">
+      <!-- SCREEN 0A: OFFICIAL FIGMA SELLER SCREEN -->
+      <template v-if="screen === 'seller'">
+        <div class="flex-1 overflow-hidden bg-white">
+          <img
+            src="/images/screens/app-seller.png"
+            alt="لوحة البائع والإحصائيات"
+            class="w-full h-full object-cover object-top"
+          >
+        </div>
+      </template>
+
+      <!-- SCREEN 0B: OFFICIAL FIGMA DRIVER SCREEN -->
+      <template v-else-if="screen === 'driver'">
         <div class="flex-1 overflow-hidden bg-white">
           <img
             src="/images/screens/driver-screen.png"
@@ -64,118 +74,14 @@ defineProps<{
         </div>
       </template>
 
-      <!-- SCREEN 1: HOME -->
+      <!-- SCREEN 1: OFFICIAL FIGMA HOME SCREEN -->
       <template v-else-if="screen === 'home'">
-        <div class="bg-[#04905F] px-3.5 pt-1.5 pb-4 rounded-b-2xl text-white">
-          <div class="flex items-center justify-between mb-2.5">
-            <div class="flex items-center gap-2">
-              <div class="size-7 rounded-full bg-white/20 flex items-center justify-center text-[11px] font-bold border border-white/30">
-                م
-              </div>
-              <div>
-                <p class="text-[8px] text-white/80 leading-none">
-                  مرحباً
-                </p>
-                <p class="text-[11px] font-bold leading-tight">
-                  محمد علي!
-                </p>
-              </div>
-            </div>
-            <div class="size-7 rounded-full bg-white/15 flex items-center justify-center">
-              <Bell class="size-3.5" />
-            </div>
-          </div>
-          <div class="flex items-center gap-2 rounded-lg bg-white px-2.5 py-1.5 text-zinc-400">
-            <Search class="size-3 text-[#04905F]" />
-            <span class="text-[10px]">ابحث عن مواشي، أثاث، أعلاف...</span>
-          </div>
-        </div>
-
-        <div class="flex-1 overflow-hidden px-3 py-2.5 space-y-2.5">
-          <!-- Promo Banner -->
-          <div class="relative h-[78px] w-full overflow-hidden rounded-xl shadow-sm">
-            <img
-              src="/images/mockups/livestock.jpg"
-              alt="عروض المواشي"
-              class="h-full w-full object-cover"
-            >
-            <div class="absolute inset-0 bg-gradient-to-l from-black/75 via-black/40 to-transparent p-2.5 flex flex-col justify-between items-start text-white">
-              <p class="text-[11px] font-bold leading-tight">
-                خصومات تصل إلى 70%
-              </p>
-              <span class="rounded-md bg-[#04905F] px-2.5 py-0.5 text-[9px] font-bold">
-                اطلب الآن
-              </span>
-            </div>
-          </div>
-
-          <!-- Categories -->
-          <div>
-            <p class="text-[11px] font-bold text-zinc-800 mb-1.5">
-              الفئات
-            </p>
-            <div class="grid grid-cols-3 gap-1.5 text-center">
-              <div class="rounded-lg bg-emerald-50/80 border border-emerald-100 py-1.5 px-1">
-                <div class="mx-auto mb-0.5 size-6 rounded-full bg-[#04905F]/15 flex items-center justify-center text-[11px]">
-                  🐑
-                </div>
-                <p class="text-[9px] font-semibold text-zinc-700">
-                  المواشي
-                </p>
-              </div>
-              <div class="rounded-lg bg-emerald-50/80 border border-emerald-100 py-1.5 px-1">
-                <div class="mx-auto mb-0.5 size-6 rounded-full bg-[#04905F]/15 flex items-center justify-center text-[11px]">
-                  🛋️
-                </div>
-                <p class="text-[9px] font-semibold text-zinc-700">
-                  الأثاث
-                </p>
-              </div>
-              <div class="rounded-lg bg-emerald-50/80 border border-emerald-100 py-1.5 px-1">
-                <div class="mx-auto mb-0.5 size-6 rounded-full bg-[#04905F]/15 flex items-center justify-center text-[11px]">
-                  🌾
-                </div>
-                <p class="text-[9px] font-semibold text-zinc-700">
-                  الأعلاف
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Best Sellers -->
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <p class="text-[11px] font-bold text-zinc-800">
-                الأكثر مبيعاً
-              </p>
-              <span class="text-[9px] text-[#04905F] font-semibold">عرض الكل</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div
-                v-for="n in 2"
-                :key="n"
-                class="rounded-xl bg-white p-1.5 shadow-sm border border-zinc-100"
-              >
-                <div class="relative h-16 overflow-hidden rounded-lg bg-zinc-50 mb-1">
-                  <img
-                    src="/images/mockups/sofa.jpg"
-                    alt="منتج"
-                    class="h-full w-full object-cover"
-                  >
-                </div>
-                <div class="flex items-center justify-between text-[9px]">
-                  <span class="font-bold text-zinc-800 truncate">كنب جلد فاخر</span>
-                  <span class="font-bold text-[#04905F] shrink-0">200 ر.س</span>
-                </div>
-                <div class="flex items-center justify-between mt-1 text-[8px] text-zinc-500">
-                  <span>أحمد علي</span>
-                  <span class="flex items-center gap-0.5 text-amber-500 font-bold">
-                    4.8 <Star class="size-2 fill-amber-400 text-amber-400" />
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="flex-1 overflow-hidden bg-white">
+          <img
+            src="/images/screens/app-home.png"
+            alt="الشاشة الرئيسية - القائد المثالي"
+            class="w-full h-full object-cover object-top"
+          >
         </div>
       </template>
 
@@ -441,9 +347,9 @@ defineProps<{
         </div>
       </template>
 
-      <!-- Bottom Navigation Bar (shown on home/search/favorites) -->
+      <!-- Bottom Navigation Bar (shown on search/favorites) -->
       <div
-        v-if="screen === 'home' || screen === 'search' || screen === 'favorites'"
+        v-if="screen === 'search' || screen === 'favorites'"
         class="border-t border-zinc-200 bg-white px-2 py-1.5 grid grid-cols-5 text-center text-[7.5px] font-semibold text-zinc-400"
       >
         <div :class="screen === 'home' ? 'text-[#04905F]' : ''">
